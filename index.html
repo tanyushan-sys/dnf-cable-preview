@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNF Cable homepage redesign proposal</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/dnf/dnflogo.jpg">
+<style>
+:root{color-scheme:light}.pv{background:#F39200;color:#25171B;padding:.45rem var(--gutter);font-size:.95rem;font-weight:600}.pvf{margin-bottom:.9rem}
+@font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --maroon:#7B1B2D;--maroon-deep:#561020;--ink:#25171B;--slate:#3F4C5C;--mist:#E9ECEF;--line:#CBD1D7;--orange:#F39200;
+  --gutter:clamp(1.25rem,5vw,5rem);--space:clamp(4.5rem,8vw,7.5rem);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;font-family:"Archivo",Arial,sans-serif;font-size:1.0625rem;line-height:1.5;color:var(--ink);background:#fff}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,table,fieldset,figure{margin:0;padding:0}
+ul,ol{list-style:none}fieldset{border:0;min-width:0}legend{padding:0}
+button{font:inherit;color:inherit}
+h1,h2{font-stretch:118%;font-weight:680;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.4rem,4.7vw,4.9rem)}
+h2{font-size:clamp(1.95rem,3.4vw,3.2rem)}
+h3{font-size:1.2rem;font-weight:680;line-height:1.3}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.lead{text-wrap:pretty;font-size:clamp(1.1rem,1.4vw,1.28rem);max-width:37rem}
+.btn{display:inline-block;font-weight:640;text-decoration:none;border:2px solid transparent;border-radius:3px;padding:.8rem 1.35rem;cursor:pointer;line-height:1.2;background:none;text-align:center}
+.btn-maroon{background:var(--maroon);color:#fff}.btn-maroon:hover{background:var(--maroon-deep)}
+.btn-white{background:#fff;color:var(--maroon)}.btn-white:hover{background:var(--mist)}
+.btn-line{border-color:rgba(255,255,255,.65);color:#fff}.btn-line:hover{background:rgba(255,255,255,.12)}
+.btn-edge{border-color:var(--maroon);color:var(--maroon)}.btn-edge:hover{background:var(--mist)}
+.link{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;font-weight:640;color:var(--maroon)}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.6rem 1rem;z-index:30}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:1.4rem 4rem;align-items:end}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;gap:2rem;padding:.8rem var(--gutter);border-bottom:1px solid var(--line)}
+.top .logo img{width:112px;height:auto}
+.top nav{margin-left:auto}
+.top nav ul{display:flex;gap:clamp(1rem,2vw,2rem)}
+.top nav a{text-decoration:none;font-weight:560;font-size:1rem}
+.top nav a:hover{color:var(--maroon);text-decoration:underline;text-decoration-thickness:2px}
+.top .btn{padding:.65rem 1.1rem;font-size:1rem;white-space:nowrap}
+.menu{display:none}
+
+.util{background:var(--maroon-deep);color:#fff;font-size:.95rem;display:flex;justify-content:space-between;gap:1rem 2rem;padding:.45rem var(--gutter)}
+.util ul{display:flex;gap:1.6rem}.util a{text-decoration:none}.util a:hover{text-decoration:underline}
+.navb{white-space:nowrap;background:none;border:0;padding:0;font:inherit;font-weight:560;cursor:pointer;color:inherit}
+.navb::after{content:"";display:inline-block;margin-left:.5rem;width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.navb[aria-expanded=true]{color:var(--maroon)}.navb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}.navb:hover{color:var(--maroon)}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 28px -18px rgba(37,23,27,.35);padding:2rem var(--gutter) 2.4rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 3rem}
+.top .mega ul{display:block}.mega h3{font-size:1.1rem;margin-bottom:.5rem;color:var(--maroon)}.mega li button,footer li button{background:none;border:0;padding:.35rem 0;text-align:left;cursor:pointer;line-height:1.35}
+.mega li button:hover,footer li button:hover,footer li a:hover{text-decoration:underline;text-underline-offset:.2em}.mega p{margin-bottom:.6rem}
+
+/* search */
+.find{position:relative;margin-top:1.8rem;max-width:34rem}
+.find label{display:block;font-weight:640;margin-bottom:.45rem}
+.find-box{display:flex;background:#fff;border-radius:4px;padding:.35rem}
+.find .find-box input[type=text]{border:0;background:none;color:var(--ink);font-size:1.1rem;min-width:0}.find-box:focus-within{outline:3px solid var(--orange);outline-offset:3px}.find .find-box input:focus{outline:0}
+.find-box .btn{flex:none}
+.tries{margin-top:.8rem;font-size:1rem}.tries button{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+.hits{position:absolute;z-index:9;left:0;right:0;top:5.7rem;background:#fff;color:var(--ink);max-height:21rem;overflow:auto;border-radius:4px;box-shadow:0 18px 36px rgba(37,23,27,.35)}
+.hits li{padding:.6rem 1rem;cursor:pointer;border-bottom:1px solid var(--line)}.hits b{display:block;font-weight:660;line-height:1.3}.hits span{color:var(--slate);font-size:1rem}
+.hits li:hover,.hits li[aria-selected=true]{background:var(--mist)}.hits .none{cursor:default;background:#fff}
+
+/* at a glance */
+.creds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--maroon-deep);color:#fff;padding:0 var(--gutter)}
+.creds a{display:block;text-decoration:none;padding:1.5rem 1.5rem 1.5rem 0}.creds b{display:block;font-stretch:112%;font-weight:680;font-size:1.35rem;line-height:1.2}.creds span{opacity:.88}
+.creds a:hover b{text-decoration:underline;text-underline-offset:.2em}
+
+/* hero */
+.hero{--hh:clamp(37rem,calc(100vh - 4.5rem),47rem);position:relative;height:var(--hh);background:#4B121D;color:#fff;display:flex;align-items:center;padding:0 var(--gutter)}
+.hero{z-index:5}.art-clip{position:absolute;inset:0;overflow:hidden}
+.art{--aw:max(100vw,calc(var(--hh)*1.7778));position:absolute;width:var(--aw);aspect-ratio:16/9;left:13vw;top:50%;transform:translateY(-50%)}
+.art img{width:100%;height:100%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#4B121D 13.5%,rgba(75,18,29,.55) 36%,rgba(75,18,29,0) 58%)}
+.hero-copy{position:relative;z-index:4;max-width:min(44rem,52vw)}
+.hero-copy .lead{margin-top:1.4rem;max-width:31rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.spot{position:absolute;z-index:2;width:2.5rem;height:2.5rem;margin:-1.25rem 0 0 -1.25rem;border-radius:50%;border:0;background:none;cursor:pointer;padding:0}
+.spot::before{content:"";position:absolute;inset:.5rem;border-radius:50%;background:#fff;border:5px solid var(--maroon);box-shadow:0 0 0 2px #fff}
+.spot:hover::before,.spot[aria-pressed=true]::before{inset:.25rem;border-width:8px}
+.spot-note{position:absolute;z-index:3;right:var(--gutter);bottom:1.6rem;width:min(25rem,calc(100vw - 2.5rem));background:#fff;color:var(--ink);padding:1rem 1.2rem;border-left:5px solid var(--orange)}
+.spot-note b{display:block;font-weight:680}
+
+/* jobs */
+.jobs{padding:var(--space) var(--gutter) clamp(2.5rem,4vw,3.5rem);background:var(--mist)}
+.job-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin-top:2.4rem}
+.job{background:#fff;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;border-bottom:6px solid #fff}
+.job img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.job span{padding:.8rem 1rem .7rem;display:block}
+.job b{display:block;font-weight:680;line-height:1.25}
+.job small{font-size:.98rem;color:var(--slate);display:block;margin-top:.15rem;line-height:1.35}
+.job:hover b{text-decoration:underline;text-underline-offset:.2em}
+.job[aria-pressed=true]{border-bottom-color:var(--maroon)}
+
+/* builder */
+.build{padding:0 var(--gutter) var(--space);background:var(--mist)}
+.panel{background:#fff;display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr) minmax(0,24rem)}
+.controls{padding:1.8rem;display:grid;gap:1.35rem;align-content:start;border-right:1px solid var(--line)}
+.controls legend,.controls .lab{font-weight:680;margin-bottom:.5rem;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:block;min-width:2.6rem;text-align:center;padding:.42rem .75rem;border:1.5px solid var(--slate);border-radius:3px;line-height:1.3}
+.seg input:checked+span{background:var(--maroon);border-color:var(--maroon);color:#fff;font-weight:640}
+.seg input:disabled+span{color:#77818C;border-color:var(--line);border-style:dashed;cursor:not-allowed}
+.seg input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.seg .sw{min-width:0;width:2.2rem;height:2.2rem;padding:0;border-radius:50%}
+.seg input:checked+.sw{background:var(--c);border-color:#fff;box-shadow:0 0 0 3px var(--maroon)}
+.size-val{font-stretch:112%;font-weight:680;font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--maroon);height:2rem;margin:.2rem 0 0;cursor:pointer}
+.view{position:relative;min-width:0;display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:1.6rem;min-height:33rem}
+.view>svg{width:min(100%,25rem);height:auto;align-self:center;justify-self:center}
+.view-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2.4rem}
+#gl{width:100%;height:100%;min-height:22rem;min-width:0;align-self:stretch;touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
+#xs [data-l]{transition:opacity .18s}
+#xs.dim [data-l]{opacity:.13}#xs.dim [data-l].on{opacity:1}
+.scale{display:flex;align-items:center;gap:1rem;color:var(--slate);font-size:.98rem;line-height:1.35}
+.scale svg{width:8.5rem;height:5rem;flex:none}
+.facts-col{padding:1.8rem;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.facts-col h3{font-size:1.45rem;font-stretch:108%;line-height:1.16}
+.code{margin-top:.35rem;color:var(--slate)}
+.layers{display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0 .6rem}
+.layers button{display:flex;gap:.45rem;align-items:center;background:none;border:1px solid var(--line);border-radius:3px;padding:.3rem .6rem;cursor:pointer;font-size:.98rem}
+.layers button:hover,.layers button[aria-pressed=true]{border-color:var(--maroon);background:var(--mist)}
+.layers i{width:.85rem;height:.85rem;border-radius:50%;border:1px solid rgba(0,0,0,.3);flex:none}
+.layer-text{min-height:4.6em;color:var(--slate);font-size:1rem}
+.facts{border-top:1px solid var(--line);margin:.6rem 0 1.3rem}
+.facts div{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--slate)}.facts dd{font-weight:640;text-align:right;font-variant-numeric:tabular-nums}
+
+/* planner */
+.plan{grid-column:1/-1;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr) minmax(0,24rem)}
+.plan-in{padding:1.8rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-content:start;border-right:1px solid var(--line)}
+.plan-in h3,.plan-in fieldset{grid-column:1/-1}
+.plan-in label.f{font-weight:600;display:grid;gap:.3rem;font-size:1rem;align-content:end}
+.chart{padding:1.8rem 1.6rem 1.2rem}
+.bars{position:relative;display:flex;align-items:flex-end;gap:3px;height:12.5rem;margin-top:1rem}
+.bars button{flex:1;min-width:0;height:100%;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:flex-end}
+.bars button i{display:block;width:100%;background:var(--slate);min-height:2px}
+.bars button.over i{background:repeating-linear-gradient(135deg,#B7BFC8 0 5px,#DDE1E6 5px 10px)}
+.bars button[aria-pressed=true] i{background:var(--maroon)}
+.bars button:hover i{filter:brightness(1.25)}
+.limit{position:absolute;left:0;right:0;border-top:2px dashed var(--maroon);pointer-events:none}
+.limit span{position:absolute;right:0;bottom:.2rem;background:#fff;padding:0 .35rem;font-size:.95rem;font-weight:640;color:var(--maroon)}
+.ticks{display:flex;gap:3px;font-size:.82rem;color:var(--slate);margin-top:.35rem}
+.ticks span{flex:1;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.ticks .on{color:var(--maroon);font-weight:700}
+.plan-out{padding:1.8rem;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:.9rem}
+.verdict{font-size:1.2rem;line-height:1.4;font-weight:560}
+.verdict b{font-weight:720}
+.small{font-size:.98rem;color:var(--slate)}
+.plan-out .btn{margin-top:auto}
+
+/* fields */
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea{font:inherit;color:inherit;border:1.5px solid var(--slate);border-radius:3px;padding:.6rem .75rem;width:100%;background:#fff}
+textarea{min-height:6.5rem;resize:vertical}
+
+/* fire */
+.fire{position:relative;background:#EDECE8 url("img/fire.jpg") 0 50%/cover no-repeat;min-height:max(42rem,52vw);padding:clamp(3rem,4.5vw,4.5rem) var(--gutter) 2.6rem;display:flex;flex-direction:column;justify-content:space-between;gap:16rem}
+.fire .two{grid-template-columns:1.55fr 1fr}
+.fire-spec{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;border-top:4px solid var(--orange);padding-top:1.2rem}
+.fire-spec dt{color:var(--slate)}.fire-spec dd{font-weight:660;font-size:1.12rem;line-height:1.35;margin-top:.2rem}
+.test{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#fff}
+.flame{position:relative;min-height:32rem;background:#1b0d0a url("img/flame.jpg") 50% 50%/cover}
+.flame::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(180deg,rgba(20,8,6,0),rgba(20,8,6,.85) 70%)}
+.flame p{z-index:1;position:absolute;left:var(--gutter);bottom:1.6rem;right:1.5rem;color:#fff;font-stretch:112%;font-weight:680;font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1.1;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+.test .body{padding:clamp(2.5rem,4.5vw,4.2rem) var(--gutter) clamp(2.5rem,4.5vw,4.2rem) clamp(1.25rem,4vw,4rem)}
+.test .seg{margin:1.4rem 0 1rem}
+.test svg{width:100%;height:auto;display:block}
+#minute{display:block;width:92%;margin-left:7.6%}
+.test .say{min-height:3.2em;margin:.3rem 0 .8rem}
+
+/* projects */
+.projects{background:var(--maroon);color:#fff;padding:var(--space) var(--gutter)}
+.where{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:2rem 4rem;margin-top:2.4rem;align-items:start}
+.map svg{width:100%;height:auto;display:block;overflow:visible}
+.map path{fill:#9A4254;stroke:var(--maroon);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.map g.has{cursor:pointer}.map g.has path{fill:#D9B3BB}
+.map g.has:hover path{fill:#fff}.map g.sel path{fill:var(--orange)}
+.map .bub{pointer-events:none}.map circle{fill:var(--maroon-deep)}.map text{transform-box:fill-box;fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;pointer-events:none}
+.map circle{pointer-events:none}
+.map .small{color:#fff;opacity:.85;margin-top:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.chips button{border:1.5px solid rgba(255,255,255,.6);background:none;border-radius:3px;padding:.35rem .75rem;cursor:pointer}
+.chips button:hover{background:rgba(255,255,255,.12)}
+.chips button[aria-pressed=true]{background:#fff;color:var(--maroon);border-color:#fff;font-weight:660}
+#state{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:3px;padding:.4rem .6rem}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.9rem}#pcount{font-weight:640}
+.plist{border-top:1px solid rgba(255,255,255,.35);max-height:29rem;overflow:auto}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;padding:.65rem .6rem .65rem 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.plist b{font-size:1.16rem;font-weight:640;line-height:1.25}.plist span{opacity:.9}.plist span:last-child{grid-column:1;}
+.plist .yr{grid-row:1;grid-column:2}
+
+/* factory */
+.factory>img{width:100%;height:clamp(20rem,46vw,39rem);object-fit:cover;object-position:50% 88%}
+.factory .body{padding:clamp(3rem,5vw,4.5rem) var(--gutter) var(--space);display:grid;grid-template-columns:1fr 1.6fr;gap:2rem 4rem}
+.factory .about{grid-template-columns:1.1fr 1fr;padding-bottom:0}
+.years{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:1.4rem;border-top:4px solid var(--maroon)}
+.years li{padding:1rem 1.5rem 0 0;line-height:1.4}.years b{display:block;font-stretch:112%;font-weight:680;font-size:1.5rem;color:var(--maroon);line-height:1.2;margin-bottom:.25rem}
+.factory .serve h2{font-size:clamp(1.6rem,2.4vw,2.2rem)}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 3rem}.help p{margin-top:.25rem}
+
+/* approvals */
+.approvals{padding:var(--space) var(--gutter);background:var(--mist)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:0 3rem;margin-top:2.2rem}
+.certs button{width:100%;display:grid;grid-template-columns:4.1rem 1fr;gap:1.1rem;align-items:center;text-align:left;background:none;border:0;border-top:1px solid #B9C1C9;padding:1rem 0;cursor:pointer}
+.certs img{width:4.1rem;height:5.6rem;object-fit:cover;object-position:top;border:1px solid #B9C1C9;background:#fff}
+.certs b{display:block;font-weight:680;line-height:1.3}.certs button:hover b{text-decoration:underline;text-underline-offset:.2em}
+.certs span span{display:block;color:var(--slate);line-height:1.4;font-size:1rem}
+dialog{border:0;padding:0;width:min(46rem,94vw);max-height:92vh;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(37,23,27,.78)}
+.dlg-top{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--line)}
+dialog img{width:100%;height:auto}dialog.wide{width:min(62rem,95vw)}.dlg-act{margin-left:auto}
+.tbl{overflow-x:auto;padding:0 1.2rem 1.2rem}.tbl table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:right;padding:.5rem .7rem;border-bottom:1px solid var(--line);font-weight:400}.tbl thead th{font-weight:640;vertical-align:bottom;line-height:1.25}.tbl th:first-child{text-align:left}.tbl .on{background:var(--mist)}.tbl .on td{font-weight:640}
+
+/* answers */
+.answers{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.answers .copper{background:url("img/copper.jpg") 45% 50%/cover}
+.answers .body{padding:var(--space) var(--gutter)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:660;font-size:1.15rem;padding:1rem 2.5rem 1rem 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:.4rem;top:.75rem;font-size:1.5rem;font-weight:400;color:var(--maroon)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 2rem 1.2rem 0;max-width:42rem}
+.answers h2{margin-bottom:1.8rem}
+
+/* quote */
+.quote{padding:var(--space) var(--gutter);background:var(--mist);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:3rem 5rem}
+.list{background:#fff;margin:1.6rem 0;padding:.4rem 1.4rem}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.2rem 1.4rem;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}.list b{font-weight:660}
+.list .num{font-variant-numeric:tabular-nums;text-align:right}
+.list-foot{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;align-items:center;margin-bottom:1.8rem}
+#qform{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+#qform label{font-weight:600;display:grid;gap:.35rem}#qform .wide{grid-column:1/-1}
+#qform .btn{justify-self:start}.status{grid-column:1/-1;font-weight:600;min-height:1.6em}
+address{font-style:normal;display:grid;gap:1.6rem;align-content:start}address p{margin-top:.15rem}
+footer{background:var(--maroon-deep);color:#fff;padding:3.4rem var(--gutter) 2rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem 3rem}footer img{width:130px;height:auto;margin-bottom:1rem}footer h3{font-size:1.08rem;margin-bottom:.5rem}
+footer li a{display:inline-block;padding:.35rem 0;text-decoration:none;overflow-wrap:anywhere}.legal{border-top:1px solid rgba(255,255,255,.3);margin-top:2.4rem;padding-top:1.2rem;font-size:.98rem}
+
+@media (max-width:1240px){
+  .panel,.plan{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}
+  .facts-col,.plan-out{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+  .plan-out .btn,.facts-col .btn{align-self:start}
+}
+@media (max-width:1100px){.art{left:calc((100vw - 1100px)*.45)}}
+@media (max-width:900px){
+  .menu{display:block;margin-left:auto;background:none;border:0;font-weight:640;padding:.6rem;cursor:pointer}
+  .top{gap:.6rem}
+  .top nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:.6rem var(--gutter) 1.2rem;margin:0}
+  .util p{display:none}.util ul{width:100%;justify-content:space-between;gap:1rem}
+  .navb{padding:.65rem 0;font-size:1.12rem}.mega{position:static;box-shadow:none;border:0;padding:.4rem 0 1rem;grid-template-columns:1fr 1fr;gap:1.2rem}
+  .creds{grid-template-columns:1fr 1fr}.creds a{padding:1rem 1rem 1rem 0}.foot{grid-template-columns:1fr 1fr}
+  .factory .about{grid-template-columns:minmax(0,1fr)}.years{border-top:0;border-left:4px solid var(--maroon);grid-template-columns:minmax(0,1fr);gap:1.1rem}.years li{padding:0 0 0 1.2rem}
+  .top nav.open>ul{display:contents}.top nav.open>ul>li{order:2}.top nav.open>ul>li:first-child{order:0}.mega{order:1}
+  .top nav.open{display:flex;flex-direction:column;max-height:calc(100vh - 7rem);overflow:auto}.top nav ul{display:block}.top nav a{display:block;padding:.65rem 0;font-size:1.12rem}
+  .two,.fire .two,.where,.factory .body,.answers,.quote,.test{grid-template-columns:minmax(0,1fr)}
+  .job-row{display:flex;overflow-x:auto;margin-right:calc(var(--gutter)*-1);padding-bottom:.6rem;scroll-snap-type:x proximity}
+  .job{flex:0 0 14.5rem;scroll-snap-align:start}
+  .fire-spec{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .flame{min-height:20rem}.answers .copper{min-height:12rem}
+  .test .body{padding-left:var(--gutter)}
+  .hero{--hh:52rem;align-items:flex-start;padding-top:2.6rem}
+  .hero-copy{max-width:34rem}.find{margin-top:1.4rem}
+  .art{--aw:max(100vw,46rem);left:calc((100vw - var(--aw))*.82);top:auto;bottom:3.5rem;transform:none}
+  .hero::before{background:linear-gradient(180deg,#6A1A2B 0,#6A1A2B 42%,rgba(106,26,43,0) 60%,rgba(106,26,43,0) 84%,#6A1A2B 94%)}
+}
+@media (max-width:680px){
+  .panel,.plan{grid-template-columns:minmax(0,1fr)}
+  .controls,.plan-in{border-right:0;border-bottom:1px solid var(--line)}
+  .controls,.plan-in,.chart,.plan-out,.facts-col{padding:1.3rem}
+  .view{order:-1;border-bottom:1px solid var(--line);min-height:0;padding:1.3rem;gap:1.2rem}.view>svg{width:min(100%,17rem)}
+  .facts-col .btn,.plan-out .btn{align-self:stretch}
+  .bars,.ticks{gap:2px}.ticks{font-size:.72rem}.ticks span:nth-child(even):not(.on){visibility:hidden}
+  .help{grid-template-columns:1fr}
+  .map circle{r:14px}.map text{font-size:18px}
+  #test-svg{overflow:visible}#test-svg text{font-size:21px}
+  .spot-note{bottom:1rem;right:1.25rem}
+  .fire{min-height:0;gap:13rem;background-size:auto 46%;background-position:22% 52%}
+  .list li{grid-template-columns:minmax(0,1fr) auto}.list li .num{text-align:left}
+  .top .btn{padding:.6rem .85rem}
+}
+@media (max-width:520px){#qform{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#xs [data-l]{transition:none}}
+@media (max-width:680px){.mega{grid-template-columns:1fr}.tries{display:none}#gl{min-height:17rem;height:17rem}.creds b{font-size:1.12rem}}
+@media (max-width:680px){.view-top{gap:.5rem}.view-top .seg{flex-wrap:nowrap}.view-top .seg span{padding-inline:.6rem;white-space:nowrap}.dlg-top{flex-wrap:wrap;gap:.4rem 1rem}.dlg-top h3{flex:1 0 100%}.dlg-act{margin-left:0;margin-right:auto}}
+@media (max-width:680px){.foot>div:last-child{grid-column:1/-1}.pbar label{white-space:nowrap}#state{max-width:11rem}}
+@media (min-width:901px){.find,.hero-copy>p,.hero-copy .lead{max-width:min(34rem,calc(50vw - var(--gutter) - 1.6rem))}}@media (min-width:901px) and (max-width:1200px){.tries{font-size:.95rem}}
+@media (min-width:901px) and (max-width:980px){.top{gap:1rem}.top nav ul{gap:.8rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="pv">Design preview for DNF Cable. This is not the live website.</p>
+<div class="util"><p>DNF Cable Sdn. Bhd., Malaysian manufacturer of low-voltage cable</p><ul><li><a href="tel:+60392009888">03 9200 9888</a></li><li><a href="https://wa.me/60172833712" target="_blank" rel="noopener">WhatsApp sales</a></li><li><a href="mailto:itncommy@dnfcable.com">Email</a></li></ul></div>
+<header class="top">
+  <a class="logo" href="#main" aria-label="DNF Cable home"><img src="img/dnf/dnflogo.jpg" width="1000" height="345" alt="DNF"></a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <ul>
+      <li><button class="navb" id="prod-btn" type="button" aria-expanded="false" aria-controls="mega">Products</button></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#company">Company</a></li>
+      <li><a href="#approvals">Approvals</a></li>
+      <li><a href="#answers">Support</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="mega" id="mega" hidden></div>
+  </nav>
+  <a class="btn btn-maroon" id="top-cta" href="#quote">Request a quote</a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="art-clip"><div class="art" id="art"><img src="img/hero-a.jpg" width="2400" height="1350" alt="Armoured power cable cut back to show its copper, coloured cores, steel wire armour and black sheath"></div></div>
+    <div class="hero-copy">
+      <h1>Low-voltage cable, made in Negeri Sembilan</h1>
+      <p class="lead">PVC and XLPE cables licensed by SIRIM, plus a fire resistant range, from our own factory in Sendayan TechValley.</p>
+      <form class="find" id="find" role="search" onsubmit="return false">
+        <label for="q">Search cables, projects and certificates</label>
+        <div class="find-box"><input type="text" id="q" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="4 core 70 armoured"><button class="btn btn-maroon" type="submit">Search</button></div>
+        <ul class="hits" id="hits" role="listbox" aria-label="Search results" hidden></ul>
+        <p class="tries">Try <button type="button">2.5 mm² house wire</button>, <button type="button">fire resistant 4 core 16</button> or <button type="button">MS 2107</button></p>
+      </form>
+    </div>
+    <div class="spot-note" id="spot-note" aria-live="polite"></div>
+  </section>
+
+  <ul class="creds" aria-label="DNF at a glance">
+    <li><a href="#company"><b>2003</b><span>Company incorporated</span></a></li>
+    <li><a href="#approvals"><b>7 SIRIM licences</b><span>From wiring to armoured cable</span></a></li>
+    <li><a href="#approvals"><b>ISO 9001:2015</b><span>Certified quality system</span></a></li>
+    <li><a href="#projects"><b>27 projects</b><span>Highways, homes and factories</span></a></li>
+  </ul>
+
+  <section class="jobs" id="jobs">
+    <div class="two">
+      <h2>What are you wiring?</h2>
+      <p class="lead">Pick the job and we set up a typical cable below. Change anything from there.</p>
+    </div>
+    <div class="job-row" id="job-row"></div>
+  </section>
+
+  <section class="build" id="build" aria-label="Cable builder">
+    <div class="panel">
+      <form class="controls" id="controls" onsubmit="return false">
+        <fieldset><legend>Type</legend><div class="seg" id="c-ins"></div></fieldset>
+        <fieldset><legend>Armour</legend><div class="seg" id="c-arm"></div></fieldset>
+        <fieldset><legend>Cores</legend><div class="seg" id="c-core"></div></fieldset>
+        <fieldset id="f-sheath"><legend>Outer sheath</legend><div class="seg" id="c-sheath"></div></fieldset>
+        <fieldset id="f-col"><legend>Colour</legend><div class="seg" id="c-col"></div></fieldset>
+        <div><label class="lab" for="size">Conductor size</label><output class="size-val" id="size-val" for="size"></output><input type="range" id="size" min="0" step="1"></div>
+      </form>
+      <div class="view">
+        <div class="view-top"><div class="seg" id="c-view" role="group" aria-label="View"></div><button class="link" id="v-reset" type="button">Reset</button></div>
+        <canvas id="gl" tabindex="0" role="img"></canvas>
+        <svg id="xs" viewBox="0 0 400 400" role="img" hidden></svg>
+        <div class="scale"><svg id="coin" viewBox="0 0 136 80" aria-hidden="true"></svg><p id="coin-text"></p></div>
+      </div>
+      <div class="facts-col">
+        <h3 id="r-name"></h3>
+        <p class="code" id="r-code"></p>
+        <div class="layers" id="r-layers" aria-label="Cable layers"></div>
+        <p class="layer-text" id="r-layer" aria-live="polite"></p>
+        <dl class="facts" id="r-facts"></dl>
+        <button class="btn btn-edge" id="sheet" type="button">See all sizes</button>
+      </div>
+
+      <div class="plan">
+        <form class="plan-in" id="plan" onsubmit="return false">
+          <h3>Check the voltage drop</h3>
+          <label class="f">Length (m)<input type="number" id="p-len" min="1" max="5000" inputmode="numeric"></label>
+          <label class="f">Load (A)<input type="number" id="p-amp" min="1" max="2000" inputmode="numeric"></label>
+          <label class="f">Limit (%)<input type="number" id="p-lim" min="0.5" max="10" step="0.5" inputmode="decimal"></label>
+          <label class="f">Power factor<input type="number" id="p-pf" min="0.5" max="1" step="0.05" inputmode="decimal"></label>
+          <fieldset><legend class="sr">Supply</legend><div class="seg" id="c-sys"></div></fieldset>
+        </form>
+        <div class="chart">
+          <p><b>Voltage drop by conductor size</b></p>
+          <div class="bars" id="bars"></div>
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+        </div>
+        <div class="plan-out">
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+          <p class="small" id="run"></p>
+          <p class="small">This checks voltage drop only, assuming a cable reactance of 0.08 Ω/km. Current rating, grouping and fault level still need your engineer's check.</p>
+          <button class="btn btn-maroon" id="add" type="button">Add to enquiry list</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fire" id="fire">
+    <div class="two">
+      <h2>Fire resistant cable for circuits that must stay live</h2>
+      <p class="lead">Mica glass tape shields the copper after the outer layers burn. Choose a low smoke, zero halogen sheath or flame retardant PVC.</p>
+    </div>
+    <dl class="fire-spec">
+      <div><dt>Cores</dt><dd>1 to 4 for power, 5 to 48 for control</dd></div>
+      <div><dt>Sizes</dt><dd>1.5 to 630 mm²</dd></div>
+      <div><dt>Rating</dt><dd>600/1000 V</dd></div>
+      <div><dt>Listed standards</dt><dd>IEC 60331-21, BS 6387, BS 7846 F2, IEC 60332-3</dd></div>
+    </dl>
+  </section>
+  <section class="test" aria-labelledby="test-h">
+    <div class="flame" role="img" aria-label="Orange fire resistant cable held over gas flames"><p id="flame-say"></p></div>
+    <div class="body">
+      <h2 id="test-h">What C, W and Z mean</h2>
+      <p class="lead" style="margin-top:1rem">BS 6387 puts a live cable through three separate tests. Drag through the minutes to see each one.</p>
+      <div class="seg" id="c-test" role="group" aria-label="Fire test"></div>
+      <svg id="test-svg" viewBox="0 0 600 240" role="img" aria-label="Flame temperature over time"></svg>
+      <label class="sr" for="minute">Minute of the test</label><input type="range" id="minute" min="0" max="180" step="1">
+      <p class="say" id="test-say" aria-live="polite"></p>
+      <button class="btn btn-edge" id="fire-build" type="button">Build a fire resistant cable</button>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="two">
+      <h2>Supplied to highways, factories and homes</h2>
+      <p class="lead">27 projects supplied with DNF 1 kV low-voltage cable. Filter by sector, or pick a state on the map.</p>
+    </div>
+    <div class="where">
+      <div class="map"><svg id="map" viewBox="20 35 605 375" role="img" aria-label="Map of Malaysia showing DNF projects by state"></svg><p class="small">Sabah and Sarawak are drawn at half scale.</p></div>
+      <div><div class="chips" id="chips" role="group" aria-label="Sector"></div><p class="pbar"><span id="pcount" aria-live="polite"></span><label>State <select id="state"></select></label></p><ul class="plist" id="plist" tabindex="0" aria-label="Projects"></ul></div>
+    </div>
+  </section>
+
+  <section class="factory" id="company">
+    <img src="img/factory.jpg" width="2000" height="1120" alt="The DNF Cable factory in Sendayan TechValley, Seremban">
+    <div class="body about">
+      <h2>A Malaysian cable maker with its own factory</h2>
+      <p class="lead">DNF designs, makes and distributes low-voltage wire and cable. The factory is in Sendayan TechValley, Negeri Sembilan, and the sales office is in Kuala Lumpur. The company was previously known as Exon Data.</p>
+      <ol class="years">
+        <li><b>2003</b>Company incorporated</li>
+        <li><b>2009</b>First SIRIM licence, for PVC wiring cable</li>
+        <li><b>2017</b>ISO 9001 certification</li>
+        <li><b>2019</b>Six more SIRIM licences, for PVC and XLPE power cable</li>
+        <li><b>2022</b>Cable supplied to SUKE and the Pan Borneo Highway</li>
+      </ol>
+    </div>
+    <div class="body serve">
+      <h2>Talk to the people who make it</h2>
+      <div class="help">
+        <div><h3>Choosing the right cable</h3><p>Our team can advise on which cable to specify and the regulations that apply to your installation.</p></div>
+        <div><h3>Support through the project</h3><p>For large or phased jobs, we work with you from early planning to installation and commissioning.</p></div>
+        <div><h3>Delivery on our own fleet</h3><p>Our drivers bring the lengths you need, packed the way you need them, including just-in-time drops where site space is tight.</p></div>
+        <div><h3>Urgent orders</h3><p>When something fails or runs out, call us. We handle last-minute stock and express deliveries.</p></div>
+        <div><h3>Cables made to order</h3><p>Need a different colour, core count or length? Send us the specification.</p></div>
+        <div><h3>Outside Malaysia</h3><p>Export customers are served through appointed distributors.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="approvals" id="approvals">
+    <div class="two">
+      <h2>Approvals and downloads</h2>
+      <p class="lead">Open any certificate to check its licence number and expiry date, or download the original.</p>
+    </div>
+    <div class="certs" id="certs"></div>
+  </section>
+
+  <section class="answers" id="answers">
+    <div class="copper" role="img" aria-label="Copper wires twisting into a stranded conductor"></div>
+    <div class="body">
+      <h2>Before you order</h2>
+      <details open><summary>Should I choose PVC or XLPE?</summary><p>XLPE is rated for a 90 °C conductor and PVC for 70 °C, so XLPE carries more current at the same size. In our range it is also thinner and lighter: a 4-core 70 mm² armoured cable weighs 4,320 kg/km in XLPE and 4,798 kg/km in PVC.</p></details>
+      <details><summary>Why is single core cable armoured with aluminium?</summary><p>Alternating current in one core creates a magnetic field that would heat steel armour. Aluminium is not magnetic, so single core cable uses aluminium wire (AWA). Multicore cable uses galvanised steel wire (SWA).</p></details>
+      <details><summary>What do CC and SS mean in a specification?</summary><p>They describe the shape of the copper. CC is a compacted circular conductor. SS is sector shaped, like a slice of cake, which lets three or four cores sit closer together and keeps the cable slimmer.</p></details>
+      <details><summary>Is flame retardant the same as fire resistant?</summary><p>No. Flame retardant cable limits how far a fire spreads along it. Fire resistant cable keeps carrying power during the fire, which is what alarms, emergency lighting and smoke extraction need.</p></details>
+      <details><summary>What should I include in a quote request?</summary><p>The cable type, number of cores, conductor size, length and delivery location. The enquiry list collects the first four for you.</p></details>
+    </div>
+  </section>
+
+  <section class="quote" id="quote">
+    <div>
+      <h2>Your enquiry list</h2>
+      <ul class="list" id="list"></ul>
+      <div class="list-foot" id="list-foot"><b id="list-total"></b><button class="link" id="copy" type="button">Copy list</button><a class="link" id="wa-list" href="https://wa.me/60172833712" target="_blank" rel="noopener">Send by WhatsApp</a><a class="link" href="#build">Add another cable</a></div>
+      <p class="pvf">This form is a preview and does not send anything.</p><form id="qform">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Company<input type="text" name="company" autocomplete="organization"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <label class="wide">Delivery location and notes<textarea name="notes"></textarea></label>
+        <button class="btn btn-maroon" type="submit">Send request</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </div>
+    <address id="contact">
+      <div><h3>Sales office</h3><p>37, Jalan Perdana 4/1, Pandan Perdana,<br>55300 Kuala Lumpur<br><a href="https://www.google.com/maps/search/?api=1&amp;query=37+Jalan+Perdana+4%2F1+Pandan+Perdana+55300+Kuala+Lumpur" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+      <div><h3>Factory</h3><p>6316, Jalan Techvalley 2/1, Sendayan TechValley,<br>71900 Bandar Sri Sendayan, Seremban,<br>Negeri Sembilan<br><a href="https://www.google.com/maps/search/?api=1&amp;query=DNF+Cable+Sendayan+Techvalley+Seremban" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+      <div><h3>Phone and WhatsApp</h3><p><a href="tel:+60392009888">03 9200 9888</a><br><a href="https://wa.me/60172833712" target="_blank" rel="noopener">017 283 3712 on WhatsApp</a></p></div>
+      <div><h3>Email</h3><p><a href="mailto:itncommy@dnfcable.com">itncommy@dnfcable.com</a></p></div>
+    </address>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <div><img src="img/dnf/white-logo.png" width="1000" height="345" alt="DNF"><p>DNF Cable Sdn. Bhd.<br>200301011075</p></div>
+    <div><h3>Products</h3><ul id="foot-prod"></ul></div>
+    <div><h3>Company</h3><ul><li><a href="#company">About DNF</a></li><li><a href="#projects">Projects</a></li><li><a href="#approvals">Approvals and downloads</a></li><li><a href="#answers">Support</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="tel:+60392009888">03 9200 9888</a></li><li><a href="https://wa.me/60172833712" target="_blank" rel="noopener">WhatsApp sales</a></li><li><a href="mailto:itncommy@dnfcable.com">itncommy@dnfcable.com</a></li><li><a href="#contact">Offices and factory</a></li></ul></div>
+  </div>
+  <p class="legal">Design proposal. Cable figures come from DNF's published tables. Photographs other than the factory are AI-generated concept images, to be replaced with DNF's own.</p>
+</footer>
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg-top"><h3 id="dlg-t"></h3><div class="dlg-act" id="dlg-a"></div><button class="btn btn-edge" id="dlg-x" type="button">Close</button></div><div id="dlg-b"></div></dialog>
+<script>
+(function(){
+'use strict';
+var DATA={"wire":{"1":[[1.5,3.3,21,0.7,0,0,""],[2.5,4,33,0.8,0,0,""],[4,4.6,49,0.8,0,0,""],[6,5.2,69,0.8,0,0,""],[10,6.7,116,1,0,0,""],[16,null,179,1,0,0,""],[25,9.7,280,1.2,0,0,""],[35,10.9,375,1.2,0,0,""],[50,12.8,505,1.4,0,0,""],[70,14.6,715,1.4,0,0,""],[95,17.1,985,1.6,0,0,""],[120,18.8,1220,1.6,0,0,""],[150,20.9,1505,1.8,0,0,""],[185,23.3,1885,2,0,0,""],[240,26.6,2460,2.2,0,0,""],[300,29.6,3075,2.4,0,0,""],[400,33.2,3915,2.6,0,0,""],[500,37,4992,2.8,0,0,""],[630,41,6343,2.8,0,0,""]]},"pvc1":{"1":[[1.5,5,35,0.7,0.8,0,""],[2.5,6,52,0.8,0.9,0,""],[4,6.8,71,0.8,0.9,0,""],[6,7.4,94,0.8,0.9,0,""],[10,8.8,145,1,1,0,""],[16,10.5,220,1,1,0,""],[25,12.5,327,1.2,1.1,0,""],[35,13.5,434,1.2,1.1,0,""]]},"pvcaux":{"5":[[1.5,11,174,0.6,1.4,0,"CS"],[2.5,12.7,241,0.7,1.4,0,"CS"],[4,14.6,341,0.8,1.4,0,"CS"]],"7":[[1.5,11.9,217,0.6,1.4,0,"CS"],[2.5,13.7,308,0.7,1.4,0,"CS"],[4,15.9,444,0.8,1.4,0,"CS"]],"9":[[1.5,14.2,281,0.6,1.4,0,"CS"],[2.5,16.7,406,0.7,1.5,0,"CS"],[4,19.4,582,0.8,1.5,0,"CS"]],"12":[[1.5,15.2,342,0.6,1.4,0,"CS"],[2.5,18,503,0.7,1.5,0,"CS"],[4,21.2,743,0.8,1.6,0,"CS"]],"19":[[1.5,17.9,513,0.6,1.5,0,"CS"],[2.5,21.2,759,0.7,1.6,0,"CS"],[4,25,1128,0.8,1.7,0,"CS"]],"27":[[1.5,21.4,712,0.6,1.6,0,"CS"],[2.5,25.4,1056,0.7,1.7,0,"CS"]],"37":[[1.5,24.1,947,0.6,1.7,0,"CS"],[2.5,28.6,1410,0.7,1.8,0,"CS"]],"48":[[1.5,27.6,1214,0.6,1.8,0,"CS"],[2.5,32.8,1809,0.7,1.9,0,"CS"]]},"pvcarm":{"2":[[1.5,13.8,376,0.8,1.8,0.9,"CS"],[2.5,14.6,439,0.8,1.8,0.9,"CS"],[4,16.4,550,1,1.8,0.9,"CS"],[6,18,630,1,1.8,1.25,"CC"],[10,20.1,885,1,1.8,1.25,"CC"],[16,21.9,1106,1,1.8,1.25,"CC"],[25,23,1435,1.2,1.8,1.6,"SS"],[35,24.9,1680,1.2,1.8,1.6,"SS"],[50,27.8,2100,1.4,1.9,1.6,"SS"],[70,31.4,2640,1.4,2,2,"SS"],[95,35.7,3680,1.6,2,2,"SS"],[120,38.2,4310,1.6,2.3,2,"SS"],[150,42.5,5060,1.8,2.4,2.5,"SS"],[185,46.8,6570,2,2.6,2.5,"SS"],[240,51.8,8110,2.2,2.8,2.5,"SS"],[300,56.8,9790,2.4,2.9,2.5,"SS"],[400,62.5,11850,2.6,3.2,2.5,"SS"]],"3":[[1.5,14.3,393,0.8,1.8,0.9,"CS"],[2.5,15.2,456,0.8,1.8,0.9,"CS"],[4,17.8,578,1,1.8,1.25,"CS"],[6,18.8,775,1,1.8,1.25,"CC"],[10,21.2,1015,1,1.8,1.25,"CC"],[16,23.1,1308,1,1.8,1.25,"CC"],[25,28.2,1843,1.2,1.8,1.6,"SS"],[35,27.3,2230,1.2,1.8,1.6,"SS"],[50,30.7,2818,1.4,2,1.6,"SS"],[70,35.2,3900,1.4,2.1,2,"SS"],[95,39.5,4990,1.6,2.2,2,"SS"],[120,42.4,5910,1.6,2.3,2,"SS"],[150,47.7,7530,1.8,2.5,2.5,"SS"],[185,52.3,9060,2,2.7,2.5,"SS"],[240,58.4,11410,2.2,2.9,2.5,"SS"],[300,63.8,13780,2.4,3.1,2.5,"SS"],[400,71.7,16232,2.6,3.4,3.15,"SS"]],"4":[[1.5,15.1,443,0.8,1.8,0.9,"CS"],[2.5,16.1,494,0.8,1.8,0.9,"CS"],[4,19,750,1,1.8,1.25,"CS"],[6,20.1,885,1,1.8,1.25,"CC"],[10,22.8,1198,1,1.8,1.25,"CC"],[16,26.3,1648,1,1.8,1.6,"CC"],[25,30.7,2154,1.2,1.8,1.6,"CC"],[35,30.5,2739,1.2,1.9,1.6,"SS"],[50,35.6,3746,1.4,2.1,2,"SS"],[70,39.4,4798,1.4,2.2,2,"SS"],[95,45.7,6174,1.6,2.4,2.5,"SS"],[120,49.5,7976,1.6,2.5,2.5,"SS"],[150,54,9630,1.8,2.7,2.5,"SS"],[185,59.6,11392,2,2.9,2.5,"SS"],[240,66.3,14414,2.2,3.1,2.5,"SS"],[300,72.6,17502,2.4,3.3,2.5,"SS"],[400,81.9,21467,2.6,3.6,3.15,"SS"]],"5":[[1.5,14,456,0.6,1.4,0.9,"CS"],[2.5,15.9,516,0.7,1.5,0.9,"CS"],[4,18.5,766,0.8,1.5,1.25,"CS"]],"7":[[1.5,14.9,467,0.6,1.4,0.9,"CS"],[2.5,17.6,707,0.7,1.5,1.25,"CS"],[4,20,915,0.8,1.6,1.25,"CS"]],"9":[[1.5,18.1,693,0.6,1.5,1.25,"CS"],[2.5,20.6,887,0.7,1.6,1.25,"CS"],[4,24.6,1329,0.8,1.7,1.6,"CS"]],"12":[[1.5,19.1,784,0.6,1.5,1.25,"CS"],[2.5,21.9,1019,0.7,1.6,1.25,"CS"],[4,26.2,1535,0.8,1.7,1.6,"CS"]],"19":[[1.5,21.8,1027,0.6,1.6,1.25,"CS"],[2.5,26.2,1550,0.7,1.7,1.6,"CS"],[4,30,2052,0.8,1.8,1.6,"CS"]],"27":[[1.5,26.4,1512,0.6,1.7,1.6,"CS"],[2.5,30.4,1994,0.7,1.8,1.6,"CS"]],"37":[[1.5,30.1,1848,0.6,1.8,1.6,"CS"],[2.5,35,2508,0.7,1.9,1.6,"CS"]],"48":[[1.5,34.6,2246,0.6,1.9,1.6,"CS"],[2.5,41.2,3365,0.7,2.1,2,"CS"]]},"x1":{"1":[[16,9.7,210,0.7,1.4,0,"CC"],[25,11,310,0.9,1.4,0,"CC"],[35,12.3,410,0.9,1.4,0,"CC"],[50,13.7,540,1,1.4,0,"CC"],[70,15.7,750,1.1,1.4,0,"CC"],[95,17.8,1020,1.1,1.5,0,"CC"],[120,19.7,1260,1.2,1.5,0,"CC"],[150,21.9,1560,1.4,1.6,0,"CC"],[185,24.1,1920,1.6,1.6,0,"CC"],[240,27.1,2470,1.7,1.7,0,"CC"],[300,30.5,3090,1.8,1.8,0,"CC"],[400,33.5,4010,2,1.9,0,"CC"],[500,37.4,5035,2.2,2,0,"CC"],[630,42,6500,2.4,2.2,0,"CC"]]},"xm":{"2":[[1.5,10.5,120,0.7,1.8,0,"CS"],[2.5,11.5,150,0.7,1.8,0,"CS"],[4,12.5,195,0.7,1.8,0,"CS"],[6,13.5,250,0.7,1.8,0,"CC"],[10,15.5,355,0.7,1.8,0,"CC"],[16,17.4,475,0.7,1.8,0,"CC"],[25,17.6,635,0.9,1.8,0,"SS"],[35,18.5,835,0.9,1.8,0,"SS"],[50,21,1120,1,1.8,0,"SS"],[70,23.5,1545,1.1,1.8,0,"SS"],[95,26.5,2070,1.1,1.9,0,"SS"],[120,29,2580,1.2,2,0,"SS"],[150,32.5,3200,1.4,2.2,0,"SS"],[185,35.5,3955,1.6,2.3,0,"SS"],[240,39.5,5150,1.7,2.5,0,"SS"],[300,44,6470,1.8,2.6,0,"SS"],[400,50,8150,2,2.9,0,"SS"]],"3":[[1.5,11.5,149,0.7,1.8,0,"CS"],[2.5,12,185,0.7,1.8,0,"CS"],[4,13,240,0.7,1.8,0,"CS"],[6,14.5,315,0.7,1.8,0,"CC"],[10,16.5,465,0.7,1.8,0,"CC"],[16,18,645,0.7,1.8,0,"CC"],[25,20.6,905,0.9,1.8,0,"SS"],[35,21.3,1210,0.9,1.8,0,"SS"],[50,24,1600,1,1.8,0,"SS"],[70,27.5,2260,1.1,1.9,0,"SS"],[95,31,3030,1.1,2,0,"SS"],[120,34,3875,1.2,2.1,0,"SS"],[150,39.1,4700,1.4,2.3,0,"SS"],[185,41.5,5810,1.6,2.4,0,"SS"],[240,47,7570,1.7,2.6,0,"SS"],[300,51,9350,1.8,2.8,0,"SS"],[400,57.5,12000,2,3,0,"SS"]],"4":[[1.5,12.5,175,0.7,1.8,0,"CS"],[2.5,13.5,220,0.7,1.8,0,"CS"],[4,14.5,300,0.7,1.8,0,"CS"],[6,16,395,0.7,1.8,0,"CC"],[10,17.5,580,0.7,1.8,0,"CC"],[16,19.5,840,0.7,1.8,0,"CC"],[25,22.9,1200,0.9,1.8,0,"CC"],[35,24.1,1592,0.9,1.8,0,"SS"],[50,27,2100,1,1.9,0,"SS"],[70,31.2,3012,1.1,2,0,"SS"],[95,35,4050,1.1,2.1,0,"SS"],[120,38,5020,1.2,2.3,0,"SS"],[150,42.5,6020,1.4,2.4,0,"SS"],[185,48,7710,1.6,2.6,0,"SS"],[240,54.1,10050,1.7,2.8,0,"SS"],[300,61.6,12400,1.8,3,0,"SS"],[400,67,16100,2,3.3,0,"SS"]]},"xa1":{"1":[[50,19,750,1,1.8,1.25,"CC"],[70,20.5,980,1.1,1.8,1.25,"CC"],[95,22.5,1270,1.1,1.8,1.6,"CC"],[120,24,1570,1.2,1.8,1.6,"CC"],[150,26.5,1890,1.4,1.8,1.6,"CC"],[185,28.5,2300,1.6,1.8,1.6,"CC"],[240,32.5,2900,1.7,1.9,1.6,"CC"],[300,34.5,3650,1.8,1.9,1.6,"CC"],[400,39.5,4600,2,2.1,2,"CC"],[500,43,5700,2.2,2.2,2,"CC"],[630,49.5,7400,2.4,2.3,2,"CC"],[800,55,9360,2.6,2.5,2.5,"CC"],[1000,61,11600,2.8,2.7,2.5,"CC"]]},"xarm":{"2":[[1.5,14.5,345,0.7,1.8,0.9,"CS"],[2.5,15.5,390,0.7,1.8,0.9,"CS"],[4,16.5,450,0.7,1.8,0.9,"CS"],[6,18,530,0.7,1.8,0.9,"CC"],[10,19.5,675,0.7,1.8,1.25,"CC"],[16,21.5,800,0.7,1.8,1.25,"CC"],[25,22.5,1230,0.9,1.8,1.6,"SS"],[35,24,1480,0.9,1.8,1.6,"SS"],[50,26.5,1840,1,1.8,1.6,"SS"],[70,29.5,2450,1.1,2,1.6,"SS"],[95,33,3210,1.1,2.1,2,"SS"],[120,36,3850,1.2,2.2,2,"SS"],[150,39.5,4650,1.4,2.3,2,"SS"],[185,44,5880,1.6,2.5,2.5,"SS"],[240,48,7260,1.7,2.7,2.5,"SS"],[300,52.5,8740,1.8,2.8,2.5,"SS"],[400,58.5,11405,2,3.1,2.5,"SS"]],"3":[[1.5,15.5,380,0.7,1.8,0.9,"CS"],[2.5,16,430,0.7,1.8,0.9,"CS"],[4,17.5,515,0.7,1.8,0.9,"CS"],[6,18.5,610,0.7,1.8,0.9,"CC"],[10,20,790,0.7,1.8,1.25,"CC"],[16,22,1030,0.7,1.8,1.25,"CC"],[25,26,1670,0.9,1.8,1.6,"SS"],[35,26.5,1930,0.9,1.8,1.6,"SS"],[50,29.5,2450,0.9,1.8,1.6,"SS"],[70,34,3440,1.1,2,2,"SS"],[95,37.5,4380,1.1,2.2,2,"SS"],[120,40,5450,1.2,2.3,2,"SS"],[150,47.2,6680,1.4,2.5,2.5,"SS"],[185,49.5,8050,1.6,2.6,2.5,"SS"],[240,55,10180,1.7,2.8,2.5,"SS"],[300,59.5,12150,1.8,3,2.5,"SS"],[400,66.5,15540,2,3.2,2.5,"SS"]],"4":[[1.5,16,420,0.7,1.8,0.9,"CS"],[2.5,17,485,0.7,1.8,0.9,"CS"],[4,18.5,590,0.7,1.8,0.9,"CS"],[6,19.5,715,0.7,1.8,1.25,"CC"],[10,21.5,940,0.7,1.8,1.25,"CC"],[16,24.5,1480,0.7,1.8,1.6,"CC"],[25,28,1957,0.9,1.8,1.6,"CC"],[35,29.5,2400,0.9,1.9,1.6,"SS"],[50,32.5,3160,1,2,1.6,"SS"],[70,38,4320,1.1,2.2,2,"SS"],[95,41,5500,1.1,2.3,2,"SS"],[120,46,7120,1.2,2.5,2.5,"SS"],[150,51,8550,1.4,2.6,2.5,"SS"],[185,58,10400,1.6,2.8,2.5,"SS"],[240,64,13100,1.7,3,2.5,"SS"],[300,68,15800,1.8,3.2,2.5,"SS"],[400,77,21120,2,3.5,3.15,"SS"]]},"frw":{"1":[[1.5,4,30,0.8,0,0,""],[2.5,4.4,41,0.8,0,0,""],[4,5.3,63,1,0,0,""],[6,6,85,1,0,0,""],[10,6.8,129,1,0,0,""],[16,7.8,188,1,0,0,""],[25,9.3,288,1.2,0,0,""],[35,10.4,384,1.2,0,0,""],[50,11.8,518,1.4,0,0,""],[70,13.5,721,1.4,0,0,""],[95,15.4,986,1.6,0,0,""],[120,17.5,1233,1.6,0,0,""],[150,19.3,1511,1.8,0,0,""],[185,21.5,1888,2,0,0,""],[240,24.2,2462,2.2,0,0,""],[300,26.8,3072,2.4,0,0,""],[400,30.3,3909,2.6,0,0,""],[500,33.8,4902,2.8,0,0,""],[630,37.6,6243,2.8,0,0,""]]},"fr":{"1":[[1.5,6.6,62,0.7,1.4,0,""],[2.5,7,74,0.7,1.4,0,""],[4,7.5,95,0.7,1.4,0,""],[6,8.2,120,0.7,1.4,0,""],[10,9,168,0.7,1.4,0,""],[16,10,232,0.7,1.4,0,""],[25,11.5,343,0.9,1.4,0,""],[35,12.6,445,0.9,1.4,0,""],[50,13.8,576,1,1.4,0,""],[70,15.7,794,1.1,1.4,0,""],[95,17.4,1070,1.1,1.5,0,""],[120,19.7,1330,1.2,1.5,0,""],[150,21.7,1618,1.4,1.6,0,""],[185,23.9,2020,1.6,1.6,0,""],[240,26.6,2590,1.7,1.7,0,""],[300,29.2,3240,1.8,1.8,0,""],[400,32.9,4070,2,1.9,0,""],[500,36.6,5115,2.2,2,0,""],[630,41.2,6550,2.4,2.2,0,""]],"2":[[1.5,11.2,176,0.7,1.8,0,""],[2.5,12,210,0.7,1.8,0,""],[4,13,263,0.7,1.8,0,""],[6,14.4,329,0.7,1.8,0,""],[10,16,410,0.7,1.8,0,""],[16,18,570,0.7,1.8,0,""],[25,21,831,0.9,1.8,0,""],[35,23.2,1082,0.9,1.8,0,""],[50,25.6,1399,1,1.8,0,""],[70,29.5,1908,1.1,1.8,0,""],[95,32.8,2570,1.1,2,0,""],[120,37.6,3179,1.2,2.1,0,""],[150,41.4,3878,1.4,2.2,0,""],[185,46,4808,1.6,2.3,0,""],[240,51.4,6220,1.7,2.5,0,""],[300,56.6,7679,1.8,2.7,0,""],[400,64,9768,2,2.9,0,""]],"3":[[1.5,11.8,196,0.7,1.8,0,""],[2.5,12.6,243,0.7,1.8,0,""],[4,13.7,311,0.7,1.8,0,""],[6,15.2,400,0.7,1.8,0,""],[10,16.9,510,0.7,1.8,0,""],[16,19.1,717,0.7,1.8,0,""],[25,22.3,1052,0.9,1.8,0,""],[35,24.7,1380,0.9,1.8,0,""],[50,27.3,1874,1,1.8,0,""],[70,31.5,2612,1.1,1.9,0,""],[95,35.1,3480,1.1,2,0,""],[120,40.2,4340,1.2,2.1,0,""],[150,44.3,5335,1.4,2.3,0,""],[185,49.3,6629,1.6,2.4,0,""],[240,55.1,8574,1.7,2.6,0,""],[300,60.7,10640,1.8,2.8,0,""],[400,68.7,13460,2,3.1,0,""]],"4":[[1.5,12.7,229,0.7,1.8,0,""],[2.5,13.7,288,0.7,1.8,0,""],[4,14.9,375,0.7,1.8,0,""],[6,16.6,486,0.7,1.8,0,""],[10,18.6,645,0.7,1.8,0,""],[16,21,915,0.7,1.8,0,""],[25,24.6,1354,0.9,1.8,0,""],[35,27.3,1769,0.9,1.8,0,""],[50,30.2,2315,1,1.9,0,""],[70,34.9,3295,1.1,2,0,""],[95,38.8,4592,1.1,2.1,0,""],[120,44.6,5710,1.2,2.3,0,""],[150,49.1,6925,1.4,2.4,0,""],[185,54.7,8714,1.6,2.6,0,""],[240,61.1,11249,1.7,2.8,0,""],[300,67.4,14000,1.8,3,0,""],[400,76.2,17801,2,3.3,0,""]],"5":[[1.5,13.9,239,0.7,1.8,0,""],[2.5,15,310,0.7,1.8,0,""],[4,16.3,410,0.7,1.8,0,""]],"7":[[1.5,15,318,0.7,1.8,0,""],[2.5,16.2,395,0.7,1.8,0,""],[4,17.7,532,0.7,1.8,0,""]],"9":[[1.5,18.8,445,0.7,1.8,0,""],[2.5,20.4,565,0.7,1.8,0,""],[4,22.4,740,0.7,1.8,0,""]],"12":[[1.5,19.5,500,0.7,1.8,0,""],[2.5,21.1,654,0.7,1.8,0,""],[4,23.2,860,0.7,1.8,0,""]],"19":[[1.5,22.6,679,0.7,1.8,0,""],[2.5,24.6,916,0.7,1.8,0,""],[4,27.1,1249,0.7,1.8,0,""]],"27":[[1.5,27,899,0.7,1.8,0,""],[2.5,29.5,1245,0.7,1.8,0,""],[4,32.5,1739,0.7,1.8,0,""]],"37":[[1.5,30.2,1182,0.7,1.8,0,""],[2.5,33,1680,0.7,1.8,0,""],[4,36.8,2280,0.7,1.9,0,""]],"48":[[1.5,34.6,1500,0.7,1.8,0,""],[2.5,37.9,2140,0.7,1.9,0,""],[4,42.4,2910,0.7,2.1,0,""]]}},MAP={"Kuala Lumpur":{"d":"M132.6 264.9L134.3 263.9L136.5 265.2L138.2 264.5L139.7 266.2L139.4 268.2L138.6 270.6L139.7 272.4L139.3 273.8L139.5 275.6L138.3 276.8L137.3 275.7L134.5 276.5L133.2 275.5L134.0 273.9L133.8 272.2L134.0 270.9L131.6 270.2L131.4 266.7L132.6 264.9Z","c":[136,270]},"Perlis":{"d":"M43.2 76.9L41.4 75.0L38.4 67.2L40.8 63.5L40.9 57.2L42.3 57.2L41.2 52.7L41.6 49.8L43.5 48.0L45.4 50.3L49.2 49.0L51.1 51.8L50.3 55.6L53.8 59.4L53.7 64.8L49.8 67.7L45.2 73.5L43.2 76.9Z","c":[46,62]},"Sabah":{"d":"M763.0 157.2L772.2 146.6L759.6 135.5L774.9 116.8L783.1 122.9L791.9 118.8L792.6 109.4L801.8 104.3L806.2 83.6L840.6 48.1L846.4 28.1L850.2 35.9L846.4 56.5L861.1 50.8L865.5 32.5L870.2 30.8L877.1 35.6L880.5 55.5L890.0 57.9L893.7 55.2L906.7 66.0L906.7 78.9L897.5 82.6L903.6 99.5L925.1 89.4L931.6 101.9L987.4 129.7L992.9 126.3L1000.3 131.0L1002.4 142.9L989.1 151.4L954.0 160.2L944.5 153.8L931.6 161.9L940.7 177.2L971.4 189.4L956.1 194.8L921.3 203.3L900.2 193.5L901.9 200.3L898.7 206.4L889.8 205.5L877.1 193.8L862.8 196.7L834.7 193.7L826.5 198.7L821.9 193.1L809.5 193.3L804.5 200.1L792.6 193.1L788.0 203.3L784.8 201.8L779.1 210.1L776.2 206.1L779.1 197.4L773.5 194.5L771.3 179.2L778.5 169.0L775.2 156.0L763.0 157.2Z","c":[869,135]},"Putrajaya":{"d":"M135.1 280.8L136.6 280.5L137.3 281.8L138.4 283.4L136.9 283.4L136.2 284.7L135.4 286.3L133.9 285.2L134.7 283.8L134.6 282.3L134.6 280.8Z","c":[136,283]},"Kedah":{"d":"M52.0 119.2L51.5 114.0L54.1 113.5L55.8 114.7L54.3 112.7L52.6 111.1L54.0 106.3L52.5 94.5L51.0 90.0L48.3 86.7L47.6 82.5L44.9 78.5L43.2 76.9L45.2 73.5L49.8 67.7L53.7 64.8L53.8 59.4L57.0 60.8L61.7 60.3L65.0 63.0L66.0 62.2L71.5 65.3L73.4 64.8L76.7 61.4L77.4 64.6L81.3 65.4L82.2 68.0L81.8 71.1L83.6 73.5L82.6 75.0L83.8 78.4L85.1 78.1L86.7 78.4L89.5 77.8L91.3 75.5L95.0 77.9L98.9 76.6L100.6 81.0L98.5 81.9L96.4 84.5L100.9 86.2L99.1 90.0L99.5 93.7L100.5 94.5L97.9 98.7L94.7 98.1L93.4 102.3L92.2 106.5L89.6 107.3L91.6 110.7L91.1 114.6L87.7 117.5L89.8 119.2L88.6 124.1L84.5 125.5L84.0 133.8L81.6 135.3L76.8 135.3L75.6 138.7L73.6 139.9L71.7 143.9L69.7 144.6L68.8 147.0L67.1 148.9L65.2 149.9L62.6 148.9L63.2 147.6L61.6 146.9L61.6 145.4L64.1 146.4L63.5 132.9L63.7 120.5L56.6 119.9L54.1 118.8L52.0 119.2Z","c":[72,98]},"Sarawak":{"d":"M405.7 337.7L406.7 345.5L425.8 361.1L457.8 358.1L458.1 366.2L474.8 370.3L477.9 365.6L489.8 371.7L490.8 362.2L499.0 358.8L496.0 354.7L502.1 334.9L502.1 316.9L506.9 314.9L507.9 292.7L512.3 293.8L514.7 301.6L530.7 290.0L560.7 282.9L612.8 270.3L642.1 231.9L663.9 209.4L674.1 196.9L673.7 180.6L681.2 180.6L691.1 184.7L696.2 201.3L703.4 200.3L714.3 216.2L725.8 208.8L731.3 191.8L726.9 189.7L722.8 171.8L735.7 166.0L739.2 161.9L740.0 166.2L741.0 168.1L739.5 170.6L744.0 193.7L756.0 196.2L757.9 198.7L760.5 195.7L755.0 189.9L754.6 181.5L755.4 177.5L752.3 169.8L752.2 166.9L747.5 162.8L747.2 160.5L745.7 159.8L748.7 158.6L748.7 156.9L752.5 156.5L752.9 159.5L758.2 160.6L761.2 159.5L763.0 157.2L775.2 156.0L778.5 169.0L771.3 179.2L773.5 194.5L779.1 197.4L776.2 206.1L779.1 210.1L777.3 220.7L771.6 222.2L776.1 225.1L773.9 241.9L778.1 252.4L773.2 251.6L769.8 266.4L773.0 268.8L768.8 277.6L757.5 281.2L756.0 276.9L752.2 281.9L747.6 282.7L743.2 289.3L747.3 291.5L743.4 297.2L743.0 304.8L753.3 307.7L750.4 311.1L743.4 314.0L737.1 319.4L735.2 317.9L735.0 322.2L731.8 325.2L725.8 324.0L724.0 334.1L725.5 339.9L730.4 338.7L728.2 345.1L730.6 346.2L724.5 349.7L720.2 349.9L718.7 352.6L720.1 358.9L714.3 367.4L710.7 376.1L700.1 371.2L688.5 377.8L685.5 374.4L663.7 380.0L664.7 384.6L651.4 390.1L648.9 384.5L640.0 385.3L634.7 380.0L623.0 379.2L620.8 376.1L611.1 377.7L618.7 369.3L606.6 366.6L603.4 369.3L581.6 366.8L564.7 375.9L561.2 394.8L547.2 396.0L541.4 403.5L530.7 401.1L522.9 405.7L519.8 400.8L503.1 398.1L483.9 401.8L478.4 407.1L472.1 409.0L463.8 411.5L454.2 408.1L452.0 403.4L445.2 403.2L439.6 391.4L432.1 390.1L431.8 387.0L426.6 384.5L424.9 378.2L418.0 376.5L418.1 373.1L415.6 373.7L406.7 364.5L408.3 354.5L401.6 353.3L398.5 345.8L399.7 342.9L404.2 342.1L405.7 337.7Z","c":[632,304]},"Penang":{"d":"M55.5 147.1L57.4 144.4L57.2 142.0L56.9 139.3L57.0 137.6L56.0 134.9L54.3 132.3L53.4 130.2L54.6 127.4L54.3 122.8L53.4 120.2L51.9 119.6L53.8 119.6L56.6 119.9L63.7 120.5L63.5 132.9L65.1 146.1L61.6 145.4L61.6 146.9L56.3 147.4ZM46.9 125.2L50.3 126.4L50.6 128.3L52.4 129.0L50.7 131.2L50.5 133.4L49.5 135.7L49.3 137.0L48.5 138.1L46.7 137.6L45.4 137.2L44.0 137.5L42.7 137.6L42.4 136.0L42.5 131.7L43.1 128.9L42.0 128.1L42.3 126.3L43.6 126.0L45.9 126.2L46.9 125.2Z","c":[59,133]},"Johor":{"d":"M256.5 300.2L258.1 299.7L259.8 300.9L261.7 301.8L263.4 301.5L265.0 303.2L267.2 305.0L268.3 307.1L268.3 308.4L269.4 309.6L267.7 310.4L268.5 311.7L268.9 313.9L270.4 315.4L271.8 317.1L273.8 319.6L275.2 320.0L276.3 321.7L276.9 324.2L278.0 325.4L276.6 325.5L276.3 327.4L279.2 331.5L279.9 332.8L281.8 336.9L282.7 338.3L285.0 341.1L285.9 342.7L286.3 344.3L287.1 345.7L285.8 344.8L285.5 346.9L285.6 348.3L287.2 350.6L288.4 349.9L288.7 351.6L289.5 353.0L290.6 354.2L291.1 355.6L291.4 357.2L292.8 358.9L293.9 362.2L294.3 364.0L295.4 365.2L295.1 367.0L295.3 369.3L296.7 371.0L295.8 372.8L297.3 375.3L296.2 376.1L296.6 379.4L294.8 380.7L292.9 381.5L291.6 382.2L290.4 381.3L289.1 381.9L287.6 381.8L284.7 380.2L285.9 378.9L286.6 377.3L285.1 376.8L283.6 375.7L281.5 375.2L282.8 372.8L283.7 371.1L282.3 370.9L281.6 372.4L280.8 369.8L279.7 366.5L277.7 364.6L277.2 366.7L278.9 367.6L279.4 369.3L279.1 371.2L279.3 373.0L279.4 375.2L278.1 376.1L276.5 376.6L274.1 375.9L272.3 375.9L271.1 374.6L269.8 373.7L268.6 373.2L266.7 373.0L264.8 374.6L262.5 374.4L261.7 373.2L259.9 374.7L258.8 375.8L257.6 377.9L256.7 379.7L254.4 381.5L250.9 380.8L250.3 377.2L250.0 379.3L250.1 381.1L250.9 382.5L249.0 383.8L248.8 385.7L246.3 384.0L244.4 383.1L244.0 380.8L242.7 378.5L242.5 376.3L241.0 372.9L239.2 369.6L236.8 367.9L234.9 366.9L233.3 366.1L229.3 364.8L226.3 363.2L224.2 361.4L222.3 359.8L219.2 358.2L215.7 356.8L214.2 356.9L211.4 355.5L209.9 353.9L210.5 352.1L205.6 349.9L202.8 349.3L200.4 349.2L199.0 350.1L197.4 348.9L195.3 345.8L194.1 344.0L188.9 339.3L190.1 338.2L188.3 337.2L187.4 336.1L185.3 334.9L185.4 333.5L186.8 333.5L188.2 332.8L187.9 330.9L186.4 330.7L185.5 329.5L184.4 328.7L185.6 327.4L185.4 325.0L186.1 322.8L186.7 321.2L186.8 318.9L188.2 318.0L189.7 316.4L191.9 315.6L191.9 312.8L193.1 311.9L192.5 309.8L193.5 308.7L192.8 307.2L192.8 305.7L193.8 304.5L194.7 303.3L193.8 301.9L198.5 289.4L204.5 291.3L215.2 304.3L226.4 308.9L238.9 304.5L254.7 312.5L256.7 310.9L253.9 307.8L256.5 300.2Z","c":[241,338]},"Kelantan":{"d":"M160.7 78.2L165.2 80.6L170.1 79.8L172.6 81.4L175.5 82.0L177.6 84.5L184.9 99.4L188.2 102.6L185.3 105.9L181.8 108.8L180.8 110.3L179.7 111.8L178.6 112.8L179.1 115.9L179.9 117.1L179.6 119.1L180.3 121.3L179.2 122.6L179.4 124.2L179.1 125.6L179.9 127.7L178.9 129.6L181.7 132.1L181.5 133.4L181.6 135.2L180.7 140.9L181.1 143.1L182.1 144.0L183.6 144.6L185.1 146.1L186.8 147.2L187.7 148.3L186.8 149.9L187.1 153.7L186.0 154.7L187.3 157.5L186.8 158.9L186.5 161.1L187.9 161.6L190.9 161.9L191.8 163.1L193.3 163.7L195.3 164.5L194.8 166.4L196.5 168.7L195.8 169.9L192.9 168.7L192.6 174.4L190.7 174.1L189.0 172.9L187.6 175.0L186.2 175.4L182.9 172.9L177.5 173.0L178.2 174.4L175.5 177.5L171.9 176.1L169.3 176.8L169.3 178.1L165.8 176.0L162.7 172.5L162.5 169.9L157.9 171.7L156.1 171.4L155.2 169.9L154.1 171.0L152.8 169.8L151.5 176.2L149.7 179.4L148.0 177.2L147.8 174.9L145.8 174.5L145.0 172.3L143.9 170.1L142.6 169.7L140.4 178.4L138.3 178.4L134.4 180.3L134.3 181.6L133.2 182.7L131.6 183.2L129.4 182.7L128.0 181.1L126.5 179.9L125.1 179.1L122.8 179.9L122.4 181.5L120.7 181.4L118.2 178.6L116.0 179.0L115.2 176.2L113.6 174.6L114.1 172.9L116.9 172.9L116.2 170.0L117.6 169.2L118.8 167.0L117.8 165.4L120.5 163.7L120.6 160.3L119.1 156.4L120.8 155.1L121.6 152.0L122.7 149.5L123.2 144.4L125.4 138.6L128.3 137.0L128.9 134.7L131.3 133.3L134.5 134.7L138.6 133.2L139.6 131.7L138.6 126.9L139.5 125.7L139.0 123.6L133.7 122.7L135.5 118.5L133.7 117.3L133.9 113.8L136.1 111.3L135.9 108.2L137.5 107.7L137.7 106.3L139.3 105.8L141.2 106.3L143.8 109.6L143.8 108.0L144.9 106.1L146.6 106.0L147.5 104.7L147.5 103.4L148.7 102.6L151.6 101.1L150.9 98.7L150.9 96.2L151.2 94.7L153.4 92.5L153.5 91.1L155.9 89.7L158.3 88.0L160.9 83.8L160.0 82.3L160.1 79.1Z","c":[157,138]},"Melaka":{"d":"M185.3 334.9L183.7 334.0L182.2 333.9L180.1 332.8L178.4 332.8L176.9 332.1L175.8 331.4L174.2 330.6L172.8 330.3L171.5 329.6L169.8 329.4L168.5 328.5L167.1 327.7L165.5 327.5L163.3 325.2L162.0 324.1L160.4 323.0L159.2 320.9L158.4 319.8L156.4 318.5L154.9 318.2L153.5 318.0L154.0 316.3L155.8 315.6L156.7 314.5L158.2 314.8L159.1 313.5L160.5 313.3L162.6 312.3L163.8 312.7L166.0 310.1L168.1 311.2L169.4 312.1L172.2 312.6L175.6 310.7L177.6 310.3L181.8 311.8L188.3 314.4L190.1 315.1L191.9 315.6L189.9 316.5L188.4 316.8L187.5 318.4L186.5 319.9L186.5 321.6L185.4 325.0L185.8 326.3L184.8 328.0L184.7 329.3L186.2 330.2L187.6 330.6L188.3 332.3L187.7 333.6L186.1 333.6L185.3 334.9Z","c":[174,321]},"Negeri Sembilan":{"d":"M153.4 316.8L152.2 316.0L150.8 314.7L149.2 314.8L146.7 315.0L146.1 313.6L145.6 312.3L145.1 310.5L143.9 308.7L142.0 308.7L142.5 307.3L142.3 305.4L140.5 303.8L138.5 303.8L137.2 303.9L137.8 302.6L138.5 300.7L138.9 299.4L140.2 297.2L139.5 287.0L147.8 287.2L150.3 280.4L150.8 279.2L152.3 277.4L151.8 272.0L152.8 270.4L151.3 267.6L151.8 266.2L151.4 264.7L150.9 263.4L149.6 262.8L150.9 261.0L153.5 262.2L153.3 263.8L155.4 264.8L157.6 264.8L158.8 268.7L161.9 266.9L164.2 266.8L165.0 268.0L179.3 271.7L183.9 277.9L196.2 285.8L198.0 286.3L198.5 289.4L193.8 301.9L194.7 303.3L194.2 304.5L193.0 305.7L193.0 307.1L193.3 308.3L192.5 309.8L193.1 311.9L191.9 312.8L191.7 314.9L190.1 315.1L188.3 314.4L181.7 312.4L177.6 310.3L175.6 310.7L172.2 312.6L169.4 312.1L168.1 311.2L166.0 310.1L163.8 312.7L162.6 312.3L160.5 313.3L159.0 312.6L158.8 314.1L157.9 314.9L156.9 313.8L155.8 315.6L154.0 316.3Z","c":[168,293]},"Pahang":{"d":"M243.1 206.1L241.9 208.9L244.1 219.4L242.1 219.0L239.7 222.0L240.6 229.5L238.3 229.0L237.3 233.9L246.6 247.4L242.5 257.2L244.9 266.7L243.8 282.8L246.3 289.8L256.5 300.2L253.9 307.8L256.7 310.9L254.7 312.5L238.9 304.5L226.4 308.9L215.2 304.3L204.5 291.3L198.5 289.4L198.0 286.3L196.2 285.8L183.9 277.9L179.3 271.7L165.0 268.0L164.2 266.8L161.9 266.9L158.8 268.7L157.6 264.8L155.4 264.8L153.3 263.8L153.5 262.2L150.9 261.0L149.6 262.8L148.2 262.8L145.9 261.9L143.6 260.2L142.5 258.3L141.5 256.8L140.1 255.9L140.2 254.1L142.1 252.6L141.3 251.1L140.2 247.9L141.2 246.1L143.0 244.9L143.5 241.6L141.6 239.6L140.4 236.8L138.8 235.7L137.5 235.1L135.8 235.1L133.5 233.9L131.8 231.6L129.9 229.3L129.5 227.0L130.5 224.9L128.7 222.6L128.4 217.1L127.4 215.6L128.9 212.9L128.7 211.0L125.0 209.7L123.7 206.9L124.7 204.4L121.2 203.3L121.1 201.9L120.8 199.9L120.4 196.3L118.9 195.6L120.2 192.9L117.4 191.7L115.0 192.2L114.8 190.4L113.3 189.7L115.2 188.6L115.4 186.4L116.9 185.5L115.5 184.1L114.7 180.5L116.0 179.0L118.2 178.6L120.2 180.2L122.4 181.5L122.8 179.9L125.1 179.1L126.5 179.9L127.2 181.3L129.4 182.7L131.1 182.2L132.6 182.3L134.3 181.6L134.4 180.3L137.8 179.2L139.4 179.2L141.4 170.1L143.9 170.1L143.9 172.5L145.8 174.5L147.8 174.9L148.5 176.0L148.8 179.2L150.5 176.4L151.8 170.0L154.1 171.0L155.2 169.9L156.1 171.4L157.9 171.7L162.5 169.9L162.7 172.5L165.8 174.9L169.3 178.1L169.3 176.8L171.9 176.1L175.5 177.5L178.2 174.4L177.5 173.0L182.9 172.9L186.2 175.4L187.6 175.0L189.0 172.9L190.7 174.1L192.6 174.4L192.2 169.5L195.3 169.7L197.8 172.9L203.4 175.3L207.5 175.0L209.9 179.1L209.1 182.0L207.4 181.4L207.8 186.3L209.6 188.0L215.5 188.1L217.3 189.7L217.7 191.6L217.2 193.2L218.0 196.9L215.7 196.2L214.2 199.2L212.6 199.3L212.9 201.8L211.6 203.8L212.3 207.4L210.0 208.5L212.6 211.0L217.3 209.1L221.4 209.9L221.9 211.3L224.6 211.9L227.4 215.0L229.8 214.8L229.9 216.2L231.9 216.1L234.3 219.0L236.2 224.4L236.0 222.0L237.3 221.3L237.3 217.6L237.3 214.4L236.7 213.1L235.5 211.7L236.0 209.7L237.1 208.2L236.8 206.3L237.9 205.3L242.9 206.0Z","c":[189,234]},"Perak":{"d":"M81.6 226.3L78.2 226.8L74.5 224.0L74.4 216.7L77.8 217.3L78.8 211.8L73.3 206.3L69.3 206.8L66.2 197.3L66.9 190.4L68.8 190.6L69.5 182.4L66.5 181.4L68.1 176.8L70.9 175.7L67.6 175.3L66.6 169.8L69.1 168.4L66.0 168.2L64.9 163.9L62.9 163.8L60.4 162.5L60.9 160.6L60.3 159.4L58.1 160.5L56.8 155.0L54.7 152.3L53.9 150.6L53.3 149.4L54.7 148.3L55.5 147.1L61.6 146.9L63.2 147.6L62.6 148.9L65.2 149.9L67.1 148.9L68.8 147.0L69.7 144.6L71.7 143.9L73.6 139.9L75.6 138.7L76.8 135.3L81.6 135.3L84.0 133.8L84.5 125.5L88.6 124.1L89.8 119.2L87.7 117.5L91.1 114.6L91.6 110.7L89.6 107.3L92.2 106.5L94.9 109.3L96.6 108.8L98.2 110.4L101.6 116.9L106.6 113.3L109.4 110.3L108.3 107.9L110.3 104.4L114.5 104.8L117.4 100.9L123.1 100.9L124.3 99.9L129.3 96.9L130.2 98.4L132.0 100.7L134.0 101.1L133.9 104.6L134.8 106.6L135.9 108.2L136.1 111.3L133.9 113.8L133.7 117.3L135.5 118.5L133.7 122.7L139.0 123.6L139.5 125.7L138.6 126.9L138.9 130.7L138.6 133.2L134.5 134.7L131.3 133.3L128.9 134.7L128.3 137.0L125.4 138.6L123.2 144.4L122.7 149.5L121.6 152.0L120.8 155.1L119.1 156.4L120.6 160.3L120.5 163.7L118.3 164.2L118.8 167.0L117.6 169.2L116.2 170.0L116.9 172.9L114.1 172.9L113.6 174.6L115.2 176.2L116.4 177.8L114.7 180.5L115.5 184.1L116.9 185.5L115.4 186.4L115.2 188.6L113.3 189.7L114.8 190.4L115.0 192.2L117.4 191.7L120.2 192.9L119.7 195.1L120.4 196.3L120.8 199.9L121.9 201.0L121.2 203.3L124.7 204.4L123.7 206.9L125.0 209.7L128.7 211.0L128.9 212.9L127.4 215.6L128.4 217.1L128.7 222.6L130.5 224.9L130.2 226.5L129.9 229.3L131.8 231.1L130.5 230.9L127.6 235.4L125.5 236.5L122.4 235.0L120.5 232.6L117.1 231.0L116.3 229.4L113.1 230.2L113.2 232.3L114.5 234.9L114.0 236.1L110.3 237.6L108.2 237.1L108.4 234.5L106.2 234.9L101.5 233.4L97.6 233.5L98.6 230.5L96.5 232.3L96.6 229.6L95.1 230.1L92.4 229.4L91.9 231.4L90.2 229.7L91.6 228.9L89.1 227.4L89.6 225.0L81.6 226.3Z","c":[100,169]},"Selangor":{"d":"M137.2 304.1L135.8 304.2L135.1 303.0L122.5 298.0L118.1 291.1L111.0 289.1L110.5 286.5L112.9 280.7L115.4 279.0L115.2 274.4L112.7 271.8L111.9 265.0L111.3 263.1L109.3 259.7L107.1 258.2L104.5 257.2L103.5 254.6L101.0 251.3L98.6 247.8L96.4 241.9L91.8 237.4L88.6 236.3L86.5 232.4L84.5 231.2L81.8 230.7L81.0 229.1L81.6 226.3L89.6 225.0L89.1 227.4L91.5 227.8L90.2 229.7L91.9 231.4L92.4 229.4L94.7 229.2L96.6 229.6L96.5 232.3L98.6 230.5L97.6 233.5L101.5 233.4L106.2 234.9L108.4 234.5L108.2 237.1L110.3 237.6L114.0 236.1L114.5 234.9L113.2 232.3L113.1 230.2L116.3 229.4L117.1 231.0L120.5 232.6L122.4 235.0L125.5 236.5L127.6 235.4L130.5 230.9L131.8 231.1L133.5 233.9L135.0 234.4L137.5 235.1L138.8 234.8L140.4 236.8L141.6 239.6L143.5 241.6L143.0 244.9L141.7 245.1L140.2 247.9L141.3 251.1L142.1 252.6L140.2 254.1L140.1 255.9L141.5 256.8L142.5 258.3L143.6 260.2L145.9 261.9L147.3 262.1L148.5 262.4L150.4 263.0L151.4 264.7L151.8 266.2L151.3 267.6L152.8 270.4L151.8 272.0L153.2 277.4L150.8 279.2L150.3 280.4L147.8 287.2L139.5 287.0L140.2 297.2L139.7 298.7L139.3 300.5L137.9 301.6L137.1 302.7L137.2 304.1Z","c":[124,262]},"Terengganu":{"d":"M188.2 102.6L189.9 103.5L192.3 105.0L193.9 106.5L197.2 111.0L201.7 114.6L206.8 118.7L211.9 121.9L213.8 121.8L215.8 122.9L223.2 129.7L225.4 133.2L224.0 134.7L226.0 133.9L228.8 138.3L230.6 142.6L237.1 155.7L243.4 166.6L244.3 168.5L243.0 168.2L241.2 168.9L243.3 168.7L244.6 173.1L244.7 175.0L244.9 176.4L246.0 182.1L246.5 184.4L245.1 185.0L244.5 187.8L245.3 190.1L245.2 192.6L247.6 196.9L247.0 199.0L246.4 201.1L245.4 202.3L244.3 203.8L244.7 205.7L243.1 206.1L238.3 206.1L236.8 205.1L237.5 208.2L236.0 209.7L236.0 211.6L236.1 213.2L237.3 214.4L237.3 217.6L237.7 220.4L236.0 222.0L236.2 224.4L233.8 220.2L231.9 216.1L229.9 216.2L229.8 214.8L227.4 215.0L224.6 211.9L221.9 211.3L221.4 209.9L217.3 209.1L212.6 211.0L210.0 208.5L212.3 207.4L211.6 203.8L212.9 201.8L212.6 199.3L214.2 199.2L215.7 196.2L218.0 196.9L217.2 193.2L218.5 191.7L217.3 189.7L215.5 188.1L209.6 188.0L207.8 186.3L207.4 181.4L209.1 182.0L209.9 179.1L207.5 175.0L203.4 175.3L197.8 172.9L196.1 170.0L195.4 166.8L195.4 165.2L193.3 163.7L191.8 163.1L190.9 161.9L188.4 160.8L186.5 161.1L186.8 158.9L187.3 157.5L185.9 155.6L187.1 153.7L186.4 150.8L187.7 148.3L186.8 147.2L185.0 146.5L183.6 144.6L182.1 144.0L180.6 143.9L181.1 141.4L181.2 135.5L181.5 133.4L182.2 132.0L179.2 129.7L179.9 127.7L179.8 126.3L179.4 124.2L178.7 123.1L179.7 122.1L179.6 119.1L179.9 117.1L179.1 115.9L179.0 113.1L179.3 111.6L180.8 110.3L181.8 108.8L185.3 105.9L188.2 102.6Z","c":[214,160]}};
+var $=function(i){return document.getElementById(i)},fmt=function(n){return n.toLocaleString('en-MY')};
+
+/* ---------- product facts ---------- */
+var SIRIM={ms2102:['PC004298','19 Apr 2027'],ms2103:['PC004357','3 May 2027'],ms2104:['PC004360','3 May 2027'],ms2105:['PC004358','3 May 2027'],ms2106:['PC004297','19 Apr 2027'],ms2107:['PC004359','3 May 2027'],ms2112:['PE028301','3 Feb 2027']};
+var P={
+ wire:{n:'PVC insulated wiring cable',code:'PVC',v:'450/750 V',t:70,std:'MS 2112-3',cert:'ms2112',upto:1},
+ pvc1:{n:'PVC insulated, PVC sheathed cable',code:'PVC/PVC',v:'600/1000 V',t:70,std:'MS 2100',upto:1},
+ pvcaux:{n:'PVC control cable',code:'PVC/PVC',v:'600/1000 V',t:70,std:'MS 2102',cert:'ms2102'},
+ pvcarm:{n:'PVC insulated armoured cable',code:'PVC/SWA/PVC',v:'600/1000 V',t:70,std:'MS 2103',cert:'ms2103',arm:'SWA'},
+ x1:{n:'XLPE insulated, PVC sheathed cable',code:'XLPE/PVC',v:'600/1000 V',t:90,std:'MS 2104',cert:'ms2104'},
+ xm:{n:'XLPE insulated, PVC sheathed cable',code:'XLPE/PVC',v:'600/1000 V',t:90,std:'MS 2106',cert:'ms2106'},
+ xa1:{n:'XLPE insulated armoured cable',code:'XLPE/AWA/PVC',v:'600/1000 V',t:90,std:'MS 2105',cert:'ms2105',arm:'AWA'},
+ xarm:{n:'XLPE insulated armoured cable',code:'XLPE/SWA/PVC',v:'600/1000 V',t:90,std:'MS 2107',cert:'ms2107',arm:'SWA'},
+ frw:{n:'Fire resistant wiring cable',code:'CU/MGT/LSZH',v:'600/1000 V',t:90,std:'IEC 60331-21',fr:1},
+ fr:{n:'Fire resistant cable',code:'CU/MGT/XLPE/LSZH',v:'600/1000 V',t:90,std:'IEC 60331-21',fr:1}
+};
+/* maximum conductor resistance at 20 C, ohm/km, class 2 copper */
+var R20={1.5:12.1,2.5:7.41,4:4.61,6:3.08,10:1.83,16:1.15,25:.727,35:.524,50:.387,70:.268,95:.193,120:.153,150:.124,185:.0991,240:.0754,300:.0601,400:.047,500:.0366,630:.0283,800:.0221,1000:.0176};
+var COL={Red:'#B8202E',Yellow:'#F2C200',Blue:'#1F5FA8',Green:'#1E7A46',Black:'#17171A',White:'#F3F3F0'};
+var TXT={
+ cu:['Copper conductor','Plain annealed copper, stranded to class 2. This is the part that carries the current.'],
+ mica:['Mica glass tape','Stays in place after the plastic has burned away, so the copper does not short.'],
+ pvc:['PVC insulation','Keeps each core separate. Rated for a conductor temperature up to 70 °C.'],
+ xlpe:['XLPE insulation','Cross-linked polyethylene, rated to 90 °C, so it carries more current than PVC at the same size.'],
+ frins:['Insulation','XLPE here. XLPO and PVC are also available.'],
+ lszh:['LSZH insulation','Low smoke, zero halogen. Gives off little smoke and no halogen acid gas in a fire.'],
+ bed:['Bedding','A PVC layer that cushions the cores from the armour.'],
+ SWA:['Steel wire armour','Galvanised steel wires that protect the cable from impact and pulling.'],
+ AWA:['Aluminium wire armour','Hard-drawn aluminium. It is not magnetic, so it does not heat up around a single AC core.'],
+ sheath:['Outer sheath','PVC jacket that keeps out moisture and takes the wear of installation.'],
+ frsheath:['Outer sheath','Low smoke, zero halogen compound. Flame retardant PVC is also available.']
+};
+
+/* ---------- state ---------- */
+var S={ins:'xlpe',arm:1,core:4,sheath:1,size:70,col:'Red',len:150,amp:120,lim:4,pf:.85,sys:3,job:1,layer:''};
+var JOBS=[
+ {t:'House wiring',d:'PVC single wires in conduit',img:"img/job-house.jpg",s:{ins:'pvc',arm:0,core:1,sheath:0,size:2.5,col:'Red',len:25,amp:16,sys:1}},
+ {t:'Underground feeder',d:'XLPE with steel wire armour',img:"img/job-trench.jpg",s:{ins:'xlpe',arm:1,core:4,size:70,len:150,amp:120,sys:3}},
+ {t:'Switchboard feed',d:'Large single core XLPE',img:"img/job-switch.jpg",s:{ins:'xlpe',arm:0,core:1,size:300,len:40,amp:400,sys:3}},
+ {t:'Control panel',d:'PVC multicore, 5 to 48 cores',img:"img/job-control.jpg",s:{ins:'pvc',arm:0,core:12,size:1.5,len:80,amp:2,sys:1}},
+ {t:'Fire and emergency circuits',d:'Mica tape, low smoke sheath',img:"img/job-fire.jpg",s:{ins:'fr',arm:0,core:4,sheath:1,size:16,len:90,amp:50,sys:3}}
+];
+function cores(ins,arm){var k=ins==='pvc'?(arm?['pvcarm']:['wire','pvcaux']):ins==='xlpe'?(arm?['xa1','xarm']:['x1','xm']):['fr'],o=[];
+ k.forEach(function(p){Object.keys(DATA[p]).forEach(function(c){if(o.indexOf(+c)<0)o.push(+c)})});return o.sort(function(a,b){return a-b})}
+function pid(){if(S.ins==='pvc')return S.arm?'pvcarm':S.core===1?(S.sheath?'pvc1':'wire'):'pvcaux';
+ if(S.ins==='xlpe')return S.arm?(S.core===1?'xa1':'xarm'):(S.core===1?'x1':'xm');return S.core===1&&!S.sheath?'frw':'fr'}
+function near(a,v){return a.reduce(function(b,x){return Math.abs(x-v)<Math.abs(b-v)?x:b},a[0])}
+function rows(){return DATA[pid()][S.core]}
+function row(){return rows().filter(function(r){return r[0]===S.size})[0]}
+function fix(){if(S.ins==='fr')S.arm=0;S.core=near(cores(S.ins,S.arm),S.core);S.size=near(rows().map(function(r){return r[0]}),S.size)}
+function pname(){var p=P[pid()],n=p.n;if(S.core>4&&pid()==='pvcarm')n='PVC armoured control cable';if(S.core>4&&pid()==='fr')n='Fire resistant control cable';return n}
+function label(){return P[pid()].code+', '+S.core+' core'+(S.core>1?'s':'')+' × '+S.size+' mm²'+(pid()==='wire'?', '+S.col.toLowerCase():'')}
+
+/* ---------- controls ---------- */
+function seg(id,name,opts,cur,cb){var b=$(id);b.innerHTML='';opts.forEach(function(o){
+ var l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');
+ i.type='radio';i.name=name;i.value=o[0];i.checked=o[0]===cur;i.disabled=!!o[2];
+ if(o[3]){s.className='sw';s.style.background=o[3];s.style.setProperty('--c',o[3]);i.setAttribute('aria-label',o[1]);l.title=o[1]}else s.textContent=o[1];
+ i.addEventListener('change',function(){cb(o[0]);var n=document.querySelector('input[name="'+name+'"]:checked');if(n)n.focus({preventScroll:true})});
+ l.append(i,s);b.append(l)})}
+function set(k){return function(v){S[k]=v;S.job=-1;render()}}
+function controls(){
+ seg('c-ins','ins',[['pvc','PVC'],['xlpe','XLPE'],['fr','Fire resistant']],S.ins,set('ins'));
+ seg('c-arm','arm',[[0,'None'],[1,'Wire armour',S.ins==='fr']],S.arm,set('arm'));
+ seg('c-core','core',cores(S.ins,S.arm).map(function(c){return[c,''+c]}),S.core,set('core'));
+ var sh=S.core===1&&!S.arm&&S.ins!=='xlpe';$('f-sheath').hidden=!sh;
+ if(sh)seg('c-sheath','sheath',[[0,'None, wiring only'],[1,'Sheathed']],S.sheath,set('sheath'));
+ $('f-col').hidden=pid()!=='wire';
+ if(pid()==='wire')seg('c-col','col',Object.keys(COL).map(function(c){return[c,c,0,COL[c]]}),S.col,set('col'));
+ var a=rows().map(function(r){return r[0]}),z=$('size');z.max=a.length-1;z.value=a.indexOf(S.size);z.setAttribute('aria-valuetext',S.size+' square millimetres');$('size-val').textContent=S.size+' mm²';
+}
+$('size').addEventListener('input',function(){S.size=rows()[+this.value][0];S.job=-1;render(1)});
+
+/* ---------- cross-section, drawn from the listed dimensions ---------- */
+var CU='#CB7B42',CD='#8A4A22';
+function circ(x,y,r,f,l,s){return '<circle data-l="'+l+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+Math.max(r,.3).toFixed(1)+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width=".8"':'')+'/>'}
+function strands(x,y,R,n){var o=circ(x,y,R,CD,'cu'),i,a,r;
+ if(n===7){r=R/3;o+=circ(x,y,r*.97,CU,'cu');for(i=0;i<6;i++){a=i*Math.PI/3;o+=circ(x+Math.cos(a)*2*r,y+Math.sin(a)*2*r,r*.97,CU,'cu')}return o}
+ r=R/5;o+=circ(x,y,r*.97,CU,'cu');for(i=0;i<6;i++){a=i*Math.PI/3;o+=circ(x+Math.cos(a)*2*r,y+Math.sin(a)*2*r,r*.97,CU,'cu')}
+ for(i=0;i<12;i++){a=i*Math.PI/6+.26;o+=circ(x+Math.cos(a)*3.9*r,y+Math.sin(a)*3.9*r,r*.97,CU,'cu')}return o}
+var RINGS={2:[2],3:[3],4:[4],5:[5],7:[1,6],9:[1,8],12:[3,9],19:[1,6,12],27:[3,9,15],37:[1,6,12,18],48:[4,10,14,20]};
+function pack(n){var r=0,o=[];RINGS[n].forEach(function(m,k){var q=m===1?0:1/Math.sin(Math.PI/m);r=k?Math.max(r+1.96,q):q;for(var i=0;i<m;i++){var a=i*2*Math.PI/m+(n===4||n===2?-3*Math.PI/4:-Math.PI/2)+(k%2?.15:0);o.push([Math.cos(a)*r,Math.sin(a)*r])}});return{p:o,R:r+1}}
+function wedge(i,n,R,d){var h=Math.PI/n,m=-Math.PI/2+(n===4?-Math.PI/4:0)+i*2*h,ap=d/Math.sin(h),rr=R-d,e=Math.asin(Math.min(.9,d/rr)),a0=m-h+e,a1=m+h-e;
+ function pt(r,a){return(200+r*Math.cos(a)).toFixed(1)+' '+(200+r*Math.sin(a)).toFixed(1)}
+ return 'M'+pt(ap,m)+'L'+pt(rr,a0)+'A'+rr.toFixed(1)+' '+rr.toFixed(1)+' 0 0 1 '+pt(rr,a1)+'Z'}
+function coreCols(){return S.core>4?null:S.core===2?['Red','Black']:S.core===3?['Red','Yellow','Blue']:['Red','Yellow','Blue','Black']}
+function estOD(r){return r[1]||2*Math.sqrt(r[0]/Math.PI)*1.14+2*r[3]}
+function draw(){
+ var id=pid(),p=P[id],r=row(),od=estOD(r),k=380/od,R=190,o='<defs><pattern id="st" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="'+CD+'"/><circle cx="4.5" cy="4.5" r="4.1" fill="'+CU+'"/></pattern></defs>',ins=r[3]*k,i,a;
+ var sheathed=id!=='wire'&&id!=='frw';
+ if(sheathed){o+=circ(200,200,R,p.fr?'#F08A12':id==='pvc1'?'#A81F2C':'#1E1E20','sheath');R-=r[4]*k}
+ if(p.arm){var w=Math.max(r[5]*k,4),n=Math.max(12,Math.floor(Math.PI*2*(R-w/2)/(w*1.03)));o+=circ(200,200,R,'#4A4F55',p.arm);
+  for(i=0;i<n;i++){a=i*2*Math.PI/n;o+=circ(200+Math.cos(a)*(R-w/2),200+Math.sin(a)*(R-w/2),w/2*.97,p.arm==='AWA'?'#E3E7EA':'#AEB6BD',p.arm,'#6D757C')}
+  R-=w+1;o+=circ(200,200,R,'#2F2F33','bed');R-=Math.max(1*k,5)}
+ if(S.core===1){
+  var f=id==='wire'?COL[S.col]:id==='frw'?'#F08A12':id==='pvc1'?'#17171A':'#F1EEE6';
+  o+=circ(200,200,R,f,'ins',id==='wire'&&S.col==='White'?'#999':'');R-=Math.max(ins,6);
+  if(p.fr){o+=circ(200,200,R,'#B9BDB4','mica');R-=Math.max(.35*k,5)}
+  o+=strands(200,200,R,S.size<=10?7:19);
+ }else{
+  o+=circ(200,200,R,p.fr?'#F7D9AE':'#3A3A3E','fill');
+  var cc=coreCols();
+  if(r[6]==='SS'){for(i=0;i<S.core;i++){o+='<path data-l="ins" d="'+wedge(i,S.core,R,3)+'" fill="'+COL[cc[i]]+'" stroke="'+COL[cc[i]]+'" stroke-width="3" stroke-linejoin="round"/><path data-l="cu" d="'+wedge(i,S.core,R,3+Math.max(ins,6))+'" fill="url(#st)" stroke="'+CD+'" stroke-width="3" stroke-linejoin="round"/>'}}
+  else{var q=pack(S.core),u=(R-2)/q.R,t=Math.min(Math.max(ins,u*.16),u*.42);q.p.forEach(function(c,j){var x=200+c[0]*u,y=200+c[1]*u;
+   o+=circ(x,y,u*.98,cc?COL[cc[j]]:'#F3F3F0','ins',cc?'#111':'#8C9299');var cr=u-t;if(p.fr){o+=circ(x,y,cr,'#B9BDB4','mica');cr*=.88}
+   o+=S.core>19?circ(x,y,cr,CU,'cu',CD):strands(x,y,cr,S.size<=10||S.core>4?7:19)})}
+ }
+ $('xs').innerHTML=o;$('xs').setAttribute('aria-label','Cross-section of '+label());
+ /* size against a 50 sen coin, 22.65 mm */
+ var m=76/Math.max(22.65,od),c=22.65*m/2,d=od*m/2,x0=c+2;if(x0+c+6+2*d>134){m*=132/(2*c+2*d+8);c=22.65*m/2;d=od*m/2;x0=c+2}
+ $('coin').innerHTML='<circle cx="'+x0+'" cy="40" r="'+c+'" fill="#D9C27A" stroke="#9B8440"/>'+(c>15?'<text x="'+x0+'" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#5F4E1C">50 sen</text>':'')+'<circle cx="'+(x0+c+6+d)+'" cy="40" r="'+d+'" fill="'+(p.fr?'#F08A12':id==='wire'?COL[S.col]:id==='pvc1'?'#A81F2C':'#1E1E20')+'"'+(id==='wire'?' stroke="#999" stroke-width=".6"':'')+'/>';
+ $('coin-text').textContent=(r[1]?(p.upto?'Up to ':'About ')+r[1]+' mm across':'Diameter not listed')+', shown beside a 50 sen coin.';
+}
+
+/* ---------- facts and layers ---------- */
+function layers(){var id=pid(),p=P[id],l=[['cu',CU,TXT.cu]];
+ if(p.fr)l.push(['mica','#B9BDB4',TXT.mica]);
+ l.push(['ins',S.core===1?(id==='wire'?COL[S.col]:id==='frw'?'#F08A12':id==='pvc1'?'#17171A':'#F1EEE6'):S.core>4?'#F3F3F0':'linear-gradient(90deg,#B8202E 34%,#F2C200 34% 67%,#1F5FA8 67%)',id==='frw'?TXT.lszh:p.fr?TXT.frins:S.ins==='pvc'?TXT.pvc:TXT.xlpe]);
+ if(p.arm){l.push(['bed','#2F2F33',TXT.bed]);l.push([p.arm,p.arm==='AWA'?'#E3E7EA':'#AEB6BD',TXT[p.arm]])}
+ if(id!=='wire'&&id!=='frw')l.push(['sheath',p.fr?'#F08A12':id==='pvc1'?'#A81F2C':'#1E1E20',p.fr?TXT.frsheath:TXT.sheath]);return l}
+function light(k,txt){var x=$('xs');x.classList.toggle('dim',!!k);x.querySelectorAll('[data-l]').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-l')===k)});if(G)G.light(k);$('r-layer').textContent=txt||'Select a layer to see what it does.'}
+function facts(){
+ var id=pid(),p=P[id],r=row();$('r-name').textContent=pname();$('r-code').textContent=label();
+ var b=$('r-layers');b.innerHTML='';var L=layers();if(!L.some(function(l){return l[0]===S.layer}))S.layer='';
+ L.forEach(function(l){var e=document.createElement('button');e.type='button';e.setAttribute('aria-pressed',l[0]===S.layer);e.innerHTML='<i style="background:'+l[1]+'"></i>';e.append(l[2][0]);
+  e.addEventListener('mouseenter',function(){light(l[0],l[2][1])});e.addEventListener('mouseleave',showLayer);
+  e.addEventListener('click',function(){S.layer=S.layer===l[0]?'':l[0];b.querySelectorAll('button').forEach(function(q){q.setAttribute('aria-pressed',q===e&&!!S.layer)});showLayer()});b.append(e)});
+ function showLayer(){var l=L.filter(function(x){return x[0]===S.layer})[0];light(S.layer,l&&l[2][1])}showLayer();
+ var h='';function f(a,v){h+='<div><dt>'+a+'</dt><dd>'+v+'</dd></div>'}
+ f('Overall diameter',r[1]?(p.upto?'up to ':'')+r[1]+' mm':'Not listed');f('Weight',fmt(r[2])+' kg/km');f('Resistance at 20 °C',R20[S.size]+' Ω/km');f('Rating',p.v);f('Standard',p.std);
+ if(p.cert)f('SIRIM licence','<button class="link" type="button" data-cert="'+p.cert+'">'+SIRIM[p.cert][0]+', to '+SIRIM[p.cert][1]+'</button>');
+ $('r-facts').innerHTML=h}
+
+/* ---------- voltage drop ---------- */
+function drop(size){var R=R20[size]*(1+.00393*(P[pid()].t-20)),z=R*S.pf+.08*Math.sqrt(1-S.pf*S.pf),v=(S.sys===3?Math.sqrt(3):2)*S.amp*S.len*z/1000;return[v,v/(S.sys===3?400:230)*100]}
+function plan(){
+ var max=S.lim*2.5,b=$('bars'),t='',keep=document.activeElement&&b.contains(document.activeElement);b.innerHTML='';
+ rows().forEach(function(r){var d=drop(r[0]),e=document.createElement('button');e.type='button';e.className=d[1]>S.lim?'over':'';e.setAttribute('aria-pressed',r[0]===S.size);
+  e.setAttribute('aria-label',r[0]+' square millimetres, '+d[1].toFixed(1)+' percent');e.title=r[0]+' mm²: '+d[1].toFixed(1)+'%';e.innerHTML='<i style="height:'+Math.min(100,d[1]/max*100)+'%"></i>';
+  e.addEventListener('click',function(){S.size=r[0];S.job=-1;render()});b.append(e);if(keep&&r[0]===S.size)e.focus({preventScroll:true});t+='<span'+(r[0]===S.size?' class="on"':'')+'>'+r[0]+'</span>'});
+ var l=document.createElement('div');l.className='limit';l.style.bottom=(100/2.5)+'%';l.innerHTML='<span>'+S.lim+'% limit</span>';b.append(l);$('ticks').innerHTML=t;
+ var d=drop(S.size),ok=d[1]<=S.lim;
+ $('verdict').innerHTML='At '+S.size+' mm² you lose <b>'+d[0].toFixed(1)+' V, or '+d[1].toFixed(1)+'%</b>. '+(ok?'That is within your '+S.lim+'% limit.':'That is over your '+S.lim+'% limit. Try a larger size or a shorter run.');
+ $('run').textContent=fmt(S.len)+' m of this cable weighs about '+fmt(Math.round(row()[2]*S.len/1000))+' kg.'}
+function inputs(){$('p-len').value=S.len;$('p-amp').value=S.amp;$('p-lim').value=S.lim;$('p-pf').value=S.pf;sys()}
+function sys(){seg('c-sys','sys',[[3,'3-phase, 400 V'],[1,'1-phase, 230 V']],S.sys,function(v){S.sys=v;plan()})}
+[['p-len','len',1,5000],['p-amp','amp',1,2000],['p-lim','lim',.5,10],['p-pf','pf',.5,1]].forEach(function(a){
+ $(a[0]).addEventListener('input',function(){var v=parseFloat(this.value);if(v>=a[2]&&v<=a[3]){S[a[1]]=v;plan()}});
+ $(a[0]).addEventListener('change',function(){this.value=S[a[1]]})});
+
+/* ---------- 3D cable: plain WebGL, built from the same table row as the cross-section ---------- */
+var LID={cu:0,mica:1,ins:2,bed:3,SWA:4,AWA:4,sheath:5,fill:7};
+function mesh(){
+ var id=pid(),p=P[id],r=row(),k=2/estOD(r),R=1,v=[],C=[1,1,1],M=0,L=0,tw=S.core>1?.32:0;
+ function hex(h,m,l){C=[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)/255});M=m;L=LID[l]}
+ function rot(a,y,z){var c=Math.cos(a),s=Math.sin(a);return[y*c-z*s,y*s+z*c]}
+ function vert(x,q,nx,n){v.push(x,q[0],q[1],nx,n[0],n[1],C[0],C[1],C[2],M,L)}
+ function ring(o,rad,n){var e=[],pt=function(i){var a=i/n*2*Math.PI;return[o[0]+rad*Math.cos(a),o[1]+rad*Math.sin(a),Math.cos(a),Math.sin(a)]};for(var i=0;i<n;i++)e.push([pt(i),pt(i+1)]);return e}
+ function poly(a){return a.map(function(q,i){var b=a[(i+1)%a.length],dy=b[0]-q[0],dz=b[1]-q[1],l=Math.hypot(dy,dz)||1;return[[q[0],q[1],dz/l,-dy/l],[b[0],b[1],dz/l,-dy/l]]})}
+ /* sweep a profile along x: turn by lk around its own centre c, then by g around the cable axis */
+ function sweep(e,x0,x1,n,c,lk,g,cap){
+  function at(q,x){var a=rot(lk*x,q[0],q[1]),b=rot(g*x,a[0]+c[0],a[1]+c[1]),m=rot((lk+g)*x,q[2],q[3]);return[b,m]}
+  for(var s=0;s<n;s++){var a=x0+(x1-x0)*s/n,b=x0+(x1-x0)*(s+1)/n;e.forEach(function(q){var A=at(q[0],a),B=at(q[1],a),D=at(q[0],b),F=at(q[1],b);
+   vert(a,A[0],0,A[1]);vert(a,B[0],0,B[1]);vert(b,F[0],0,F[1]);vert(a,A[0],0,A[1]);vert(b,F[0],0,F[1]);vert(b,D[0],0,D[1])})}
+  if(cap){var m=[0,0];e.forEach(function(q){m[0]+=q[0][0]/e.length;m[1]+=q[0][1]/e.length});var mm=at([m[0],m[1],0,0],x1)[0];e.forEach(function(q){vert(x1,mm,1,[0,0]);vert(x1,at(q[0],x1)[0],1,[0,0]);vert(x1,at(q[1],x1)[0],1,[0,0])})}
+ }
+ function cyl(rad,x0,x1){sweep(ring([0,0],rad,56),x0,x1,1,[0,0],0,0,1)}
+ function strand(c,rad,x0,x1){var n=S.size<=10||S.core>4?7:19,q=rad/(n===7?3:5),o=[[0,0]],i,a;for(i=0;i<6;i++){a=i*Math.PI/3;o.push([Math.cos(a)*2*q,Math.sin(a)*2*q])}if(n===19)for(i=0;i<12;i++){a=i*Math.PI/6+.26;o.push([Math.cos(a)*3.9*q,Math.sin(a)*3.9*q])}
+  hex('#D9824A',1,'cu');o.forEach(function(w){sweep(ring(w,q*.98,S.core>12?6:S.core>4?9:18),x0,x1,S.core>12?3:8,c,.9,tw,1)})}
+ var back=-7,x=-.75;
+ if(id!=='wire'&&id!=='frw'){hex(p.fr?'#F08A12':id==='pvc1'?'#A81F2C':'#2B2B2F',0,'sheath');cyl(1,back,x);R-=Math.max(r[4]*k,.05)}else x=-1.2;
+ if(p.arm){var w=Math.max(r[5]*k,.04),n=Math.max(12,Math.floor(Math.PI*2*(R-w/2)/(w*1.03)));hex(p.arm==='AWA'?'#DDE2E6':'#A9B1B8',1,p.arm);for(var i=0;i<n;i++){var a=i*2*Math.PI/n;sweep(ring([0,0],w/2*.97,8),x-.06,x+.85,8,[Math.cos(a)*(R-w/2),Math.sin(a)*(R-w/2)],0,.55,1)}
+  R-=w;hex('#3A3A3F',0,'bed');cyl(R-.005,x-.06,x+1.35);R-=Math.max(k,.045);x+=1.35}
+ var ie=x+.95,me=p.fr?ie+.5:ie,ce=me+.75,ins=r[3]*k;
+ if(S.core===1){hex(id==='wire'?COL[S.col]:id==='frw'?'#F08A12':id==='pvc1'?'#2B2B2F':'#EFEBE1',0,'ins');cyl(R,id==='wire'||id==='frw'?back:x-.06,ie);R-=Math.max(ins,.06);if(p.fr){hex('#B4B8AE',0,'mica');cyl(R,ie-.06,me);R-=.035}strand([0,0],R,me-.06,ce)}
+ else{var cc=coreCols();
+  if(r[6]==='SS'){for(var j=0;j<S.core;j++){var f=function(d){var h=Math.PI/S.core,m=j*2*h+(S.core===4?Math.PI/4:Math.PI/2),ap=d/Math.sin(h),rr=R-d,e=Math.asin(Math.min(.9,d/rr)),a0=m-h+e,a1=m+h-e,o=[[ap*Math.cos(m),ap*Math.sin(m)]];for(var t=0;t<=14;t++){var b=a0+(a1-a0)*t/14;o.push([rr*Math.cos(b),rr*Math.sin(b)])}return o};
+    hex(cc[j]==='Black'?'#2B2B2F':COL[cc[j]],0,'ins');sweep(poly(f(.015)),x-.06,ie,10,[0,0],0,tw,1);
+    var q=f(.015+Math.max(ins,.05)),g=.085;hex('#C4743F',.6,'cu');sweep(poly(q),ie-.06,ce-.12,10,[0,0],0,tw,1);hex('#D9824A',1,'cu');
+    for(var y=-11;y<=11;y++)for(var zz=-11;zz<=11;zz++){var gy=(y+(zz&1?.5:0))*g*1.02,gz=zz*g*.885,inn=true;for(var e2=0;e2<q.length;e2++){var A=q[e2],B=q[(e2+1)%q.length];if((B[0]-A[0])*(gz-A[1])-(B[1]-A[1])*(gy-A[0])<g*.36*Math.hypot(B[0]-A[0],B[1]-A[1])){inn=false;break}}if(inn)sweep(ring([gy,gz],g*.5,8),ie-.06,ce,8,[0,0],0,tw,1)}}}
+  else{var pk=pack(S.core),u=(R-.01)/pk.R,t=Math.min(Math.max(ins,u*.16),u*.42);pk.p.forEach(function(c,j){var at=[c[0]*u,-c[1]*u],cr=u-t;hex(cc?(cc[j]==='Black'?'#2B2B2F':COL[cc[j]]):'#EDEDE8',0,'ins');sweep(ring([0,0],u*.98,S.core>12?12:26),x-.06,ie,8,at,0,tw,1);if(p.fr){hex('#B4B8AE',0,'mica');sweep(ring([0,0],cr,S.core>12?10:20),ie-.06,me,6,at,0,tw,1);cr*=.88}strand(at,cr,me-.06,ce)})}}
+ return{v:new Float32Array(v),mid:(ce-1.6)/2}}
+var G=(function(){
+ var cv=$('gl'),gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true});if(!gl)return null;
+ function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
+ var pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p,n,c;attribute vec2 m;uniform mat3 r;uniform vec2 s;uniform float o;varying vec3 N,K;varying vec2 m2;void main(){vec3 q=r*(p-vec3(o,0.,0.));N=r*n;K=c;m2=m;float z=9.-q.z;gl_Position=vec4(q.xy*s,1.353*z-7.06,z);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 N,K;varying vec2 m2;uniform float e;void main(){vec3 n=normalize(N);if(n.z<0.)n=-n;vec3 l=normalize(vec3(-.35,.8,.65));float d=max(dot(n,l),0.),h=pow(max(dot(n,normalize(l+vec3(0.,0.,1.))),0.),mix(22.,48.,m2.x));vec3 c=K*(.36+.12*n.y+.42*d+.36*n.z)+h*mix(.16,.5,m2.x);if(e>-.5&&abs(m2.y-e)>.5)c=mix(c,vec3(.93,.94,.95),.8);gl_FragColor=vec4(c,1.);}'));
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ [['p',3,0],['n',3,3],['c',3,6],['m',2,9]].forEach(function(a){var l=gl.getAttribLocation(pr,a[0]);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,a[1],gl.FLOAT,false,44,a[2]*4)});
+ var U=function(n){return gl.getUniformLocation(pr,n)},ur=U('r'),us=U('s'),uo=U('o'),ue=U('e'),Y0=-.98,X0=.34,ya=Y0,xa=X0,n=0,mid=0,sel=-1,q=0;
+ function paint(){q=0;var w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w)return;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(1,1,1,0);gl.clear(16640);var a=Math.cos(ya),b=Math.sin(ya),c=Math.cos(xa),s=Math.sin(xa),f=4.6*Math.min(1,w/h/1.12);
+  gl.uniformMatrix3fv(ur,false,[a,s*b,-c*b,0,c,s,b,-s*a,c*a]);gl.uniform2f(us,f*h/w,f);gl.uniform1f(uo,mid);gl.uniform1f(ue,sel);gl.drawArrays(gl.TRIANGLES,0,n)}
+ function ask(){if(!q)q=requestAnimationFrame(paint)}
+ function turn(dx,dy){ya=Math.max(-1.5,Math.min(1.5,ya+dx));xa=Math.max(-1,Math.min(1,xa+dy));ask()}
+ var at=null;cv.addEventListener('pointerdown',function(e){at=[e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+ cv.addEventListener('pointermove',function(e){if(!at)return;turn((e.clientX-at[0])*.009,(e.clientY-at[1])*.007);at=[e.clientX,e.clientY]});
+ ['pointerup','pointercancel'].forEach(function(t){cv.addEventListener(t,function(){at=null})});
+ cv.addEventListener('keydown',function(e){var k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();turn(k[0],k[1])}});
+ new ResizeObserver(ask).observe(cv);
+ /* one opening move, the first time the model is seen */
+ if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var io=new IntersectionObserver(function(x){if(!x[0].isIntersecting)return;io.disconnect();var t0=performance.now();(function go(t){var u=Math.max(0,Math.min(1,(t-t0)/1100));if(at)return;ya=Y0-.6*Math.pow(1-u,3);paint();if(u<1)requestAnimationFrame(go)})(t0)},{threshold:.5});io.observe(cv)}
+ return{set:function(){var m=mesh();n=m.v.length/11;mid=m.mid;gl.bufferData(gl.ARRAY_BUFFER,m.v,gl.DYNAMIC_DRAW);ask()},light:function(k){sel=k?LID[k]:-1;ask()},reset:function(){ya=Y0;xa=X0;ask()},count:function(){return n}}
+})();
+
+var view=G?'3d':'cut';
+function views(){$('gl').hidden=view!=='3d';$('xs').toggleAttribute('hidden',view==='3d');$('v-reset').hidden=view!=='3d';if(G)seg('c-view','view',[['3d','3D model'],['cut','Cross-section']],view,function(v){view=v;views();if(v==='3d')G.reset()});else $('c-view').parentNode.hidden=true}
+$('v-reset').addEventListener('click',function(){G.reset()});
+function render(sliding){fix();controls();draw();facts();plan();if(G){G.set();$('gl').setAttribute('aria-label','3D model of '+label()+'. Drag or use the arrow keys to turn it.')}document.querySelectorAll('.job').forEach(function(e,i){e.setAttribute('aria-pressed',i===S.job)})}
+
+/* ---------- jobs ---------- */
+function useJob(i){for(var k in JOBS[i].s)S[k]=JOBS[i].s[k];S.job=i;S.layer='';inputs();render()}
+JOBS.forEach(function(j,i){var e=document.createElement('button');e.type='button';e.className='job';e.innerHTML='<img alt="" width="760" height="570"><span><b></b><small></small></span>';e.querySelector('img').src=j.img;e.querySelector('b').textContent=j.t;e.querySelector('small').textContent=j.d;
+ e.addEventListener('click',function(){useJob(i);if(innerWidth<900)$('build').scrollIntoView()});$('job-row').append(e)});
+
+/* ---------- hero layers ---------- */
+var SP=[[47.1,53.6,TXT.cu],[62.4,52.3,TXT.xlpe],[70,44.3,TXT.bed],[77.3,44.3,TXT.SWA],[83.2,28.3,TXT.sheath]];
+function note(t){$('spot-note').innerHTML='';if(!t){$('spot-note').textContent='Tap a point on the cable to see what each layer does.';return}var b=document.createElement('b');b.textContent=t[0];$('spot-note').append(b,t[1])}
+SP.forEach(function(s){var e=document.createElement('button');e.type='button';e.className='spot';e.style.left=s[0]+'%';e.style.top=s[1]+'%';e.setAttribute('aria-label',s[2][0]);e.setAttribute('aria-pressed','false');
+ e.addEventListener('click',function(){var on=e.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.spot').forEach(function(q){q.setAttribute('aria-pressed','false')});e.setAttribute('aria-pressed',on);note(on&&s[2])});$('art').append(e)});note();
+
+/* ---------- fire tests ---------- */
+var T={C:{n:'C: fire alone',d:180,T:950,say:function(){return'950 °C flame, cable live'}},
+ W:{n:'W: fire and water',d:30,T:650,say:function(m){return m<15?'650 °C flame, cable live':'650 °C flame with water spray'}},
+ Z:{n:'Z: fire and impact',d:15,T:950,say:function(){return'950 °C flame, struck every 30 seconds'}}},tk='C',mn=90;
+var ABOUT={C:'The cable burns at 950 °C for three hours and must keep its circuit.',W:'The cable burns at 650 °C for 15 minutes, then for 15 more under a water spray.',Z:'The cable burns at 950 °C for 15 minutes while its backing board is struck to shake it.'};
+function test(){var t=T[tk],x0=52,x1=588,y=function(v){return 200-v/1000*175},x=function(m){return x0+(x1-x0)*m/t.d},o='',i;
+ [0,500,1000].forEach(function(v){o+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#CBD1D7"/><text x="'+(x0-8)+'" y="'+(y(v)+5)+'" text-anchor="end" font-size="14" fill="#3F4C5C">'+v+'°</text>'});
+ o+='<rect x="'+x0+'" y="'+y(t.T)+'" width="'+(x1-x0)+'" height="'+(200-y(t.T))+'" fill="#F9D9AD"/><rect x="'+x0+'" y="'+y(t.T)+'" width="'+(x(mn)-x0)+'" height="'+(200-y(t.T))+'" fill="#F39200"/>';
+ if(tk==='W'){o+='<rect x="'+x(15)+'" y="'+y(t.T)+'" width="'+(x1-x(15))+'" height="16" fill="#1F5FA8"/><text x="'+(x(15)+8)+'" y="'+(y(t.T)-7)+'" font-size="14" font-weight="640" fill="#1F5FA8">Water spray on</text>'}
+ if(tk==='Z')for(i=0;i<=30;i++)o+='<line x1="'+x(i/2)+'" x2="'+x(i/2)+'" y1="'+(y(t.T)-12)+'" y2="'+(y(t.T)+2)+'" stroke="#25171B" stroke-width="2"/>';
+ o+='<line x1="'+x(mn)+'" x2="'+x(mn)+'" y1="14" y2="200" stroke="#7B1B2D" stroke-width="3"/>';
+ for(i=0;i<=3;i++)o+='<text x="'+x(t.d*i/3)+'" y="224" text-anchor="'+(i===0?'start':i===3?'end':'middle')+'" font-size="14" fill="#3F4C5C">'+t.d*i/3+' min</text>';
+ $('test-svg').innerHTML=o;$('minute').max=t.d;$('minute').value=mn;$('flame-say').textContent='Minute '+mn+': '+t.say(mn);$('test-say').textContent=ABOUT[tk];
+ $('minute').setAttribute('aria-valuetext','Minute '+mn+', '+t.say(mn))}
+function tests(){seg('c-test','test',Object.keys(T).map(function(k){return[k,T[k].n]}),tk,function(k){tk=k;mn=Math.round(T[k].d*(k==='W'?.7:.5));tests()});test()}
+$('minute').addEventListener('input',function(){mn=+this.value;test()});tests();
+$('fire-build').addEventListener('click',function(){useJob(4);$('build').scrollIntoView()});
+
+/* ---------- projects ---------- */
+var PR=[['SUKE Expressway','Sungai Besi to Ulu Kelang','2022','Kuala Lumpur','I'],['Pan Borneo Highway','Sabah','2022','Sabah','I'],['Penang Airport','7-storey car park','2021','Penang','I'],['Samsung','Senawang','2021','Negeri Sembilan','F'],['KVDC','Cyberjaya','2021','Selangor','I'],['PPR DBKL','Pekan Kepong','2021','Kuala Lumpur','H'],['Latexx Manufacturing','Kamunting','2021','Perak','F'],['Automotif Bandar Penawar','Kota Tinggi','2021','Johor','F'],['Masjid Sultan Mahmud commercial complex and hotel','Kuala Berang, Hulu Terengganu','2021','Terengganu','C'],['Top Glove','Klang','2020','Selangor','F'],['Careglove Global','Seremban','2020','Negeri Sembilan','F'],['Residensi Platinum OUG','Bukit OUG','2020','Kuala Lumpur','H'],['Bloomsvale','JY Consult','2020','Kuala Lumpur','H'],['Blok Pangsapuri Servis','Ryad Hassan and Associates','2020','','H'],['Mall outlets','M Power Electrical Engineering','2020','','C'],['TPC Alor Gajah','Alor Gajah','2019 to 2020','Melaka','F'],['R&F Princess Cove','Johor Bahru','2019','Johor','H'],['Country Garden','Johor Bahru','2019','Johor','H'],['Core Soho Suite','M Power Electrical Engineering','2019','','H'],['Medical Centre Shah Alam','LCB Technology Engineering','2018','Selangor','C'],['Shah Alam','LCB Technology Engineering','2018','Selangor','C'],['Ampang Ukay','Perunding OS','2018','Selangor','H'],['Austin Hill','Perunding OS','2018','Johor','H'],['Bukit Jalil','JY Consult','2018','Kuala Lumpur','H'],['Metropolitan Kepong','JY Consult','2018','Kuala Lumpur','H'],['Metropolitan Kepong, second project','JY Consult','2018','Kuala Lumpur','H'],['Rumah Selangorku','Sepang','','Selangor','H']];
+var SEC={'':'All sectors',I:'Infrastructure',F:'Industry',H:'Homes',C:'Commercial and public'},sec='',sel='',cnt={};
+var BUB={'Selangor':[104,243],'Kuala Lumpur':[143,262],'Negeri Sembilan':[171,291],'Melaka':[178,322],'Penang':[58,133]};
+PR.forEach(function(p){if(p[3])cnt[p[3]]=0});
+(function(){var o='';Object.keys(MAP).forEach(function(n){var east=n==='Sabah'||n==='Sarawak';
+  o+='<g data-s="'+n+'"'+(east?' transform="translate(112 168) scale(.5)"':'')+'><title></title><path d="'+MAP[n].d+'"/></g>'});
+ Object.keys(cnt).forEach(function(n){var b=BUB[n]||MAP[n].c,e=n==='Sabah',x=e?b[0]*.5+112:b[0],y=e?b[1]*.5+168:b[1];o+='<g class="bub" data-b="'+n+'"><circle cx="'+x+'" cy="'+y+'" r="10"/><text x="'+x+'" y="'+y+'" dy=".36em"></text></g>'});
+ $('map').innerHTML=o;$('map').querySelectorAll('g[data-s]').forEach(function(g){g.addEventListener('click',function(){if(g.classList.contains('has')){sel=g.dataset.s===sel?'':g.dataset.s;projects()}})})})();
+Object.keys(SEC).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=SEC[k];b.addEventListener('click',function(){sec=k;if(sel&&!PR.some(function(p){return p[3]===sel&&(!k||p[4]===k)}))sel='';projects()});$('chips').append(b)});
+$('state').addEventListener('change',function(){sel=this.value;projects()});
+function projects(){var inS=PR.filter(function(p){return!sec||p[4]===sec}),hit=inS.filter(function(p){return!sel||p[3]===sel});
+ Object.keys(cnt).forEach(function(n){cnt[n]=inS.filter(function(p){return p[3]===n}).length});
+ $('map').querySelectorAll('g[data-s]').forEach(function(g){var n=g.dataset.s,c=cnt[n]||0;g.classList.toggle('has',!!c);g.classList.toggle('sel',n===sel);g.querySelector('title').textContent=n+(c?': '+c+' project'+(c>1?'s':''):'')});
+ $('map').querySelectorAll('.bub').forEach(function(g){var c=cnt[g.dataset.b];g.style.display=c?'':'none';g.querySelector('text').textContent=c});
+ $('chips').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===sec)});
+ $('state').innerHTML='<option value="">All states</option>'+Object.keys(cnt).sort().filter(function(n){return cnt[n]}).map(function(n){return'<option'+(n===sel?' selected':'')+' value="'+n+'">'+n+' ('+cnt[n]+')</option>'}).join('');
+ $('pcount').textContent=hit.length+' project'+(hit.length===1?'':'s');
+ $('plist').innerHTML='';$('plist').scrollTop=0;hit.forEach(function(p){var l=document.createElement('li');[['b',p[0]],['span',p[2]],['span',p[1]+(p[3]&&!sel&&p[1]!==p[3]?', '+p[3]:'')]].forEach(function(q,i){var e=document.createElement(q[0]);e.textContent=q[1];if(i===1)e.className='yr';l.append(e)});$('plist').append(l)})}
+projects();
+
+/* ---------- certificates ---------- */
+var CT=[['iso','ISO 9001:2015','Wire and cable for power distribution','11 Jul 2029',"img/certs/iso.jpg"],
+ ['ms2112','SIRIM, MS 2112-3','PVC wiring cable, licensed since 2009','3 Feb 2027',"img/certs/ms2112.jpg"],
+ ['ms2102','SIRIM, MS 2102','PVC multicore, no armour','19 Apr 2027',"img/certs/ms2102.jpg"],
+ ['ms2103','SIRIM, MS 2103','PVC multicore, armoured','3 May 2027',"img/certs/ms2103.jpg"],
+ ['ms2104','SIRIM, MS 2104','XLPE single core, no armour','3 May 2027',"img/certs/ms2104.jpg"],
+ ['ms2105','SIRIM, MS 2105','XLPE single core, armoured','3 May 2027',"img/certs/ms2105.jpg"],
+ ['ms2106','SIRIM, MS 2106','XLPE multicore, no armour','19 Apr 2027',"img/certs/ms2106.jpg"],
+ ['ms2107','SIRIM, MS 2107','XLPE multicore, armoured','3 May 2027',"img/certs/ms2107.jpg"],
+ ['jkr-pvc','JKR approval, PVC','MS 2102 and MS 2103 cables','15 Oct 2027',"img/certs/jkr-pvc.jpg"],
+ ['jkr-xlpe','JKR approval, XLPE','MS 2104 to MS 2107 cables','15 Oct 2027',"img/certs/jkr-xlpe.jpg"],
+ ['jkr-wire','JKR approval, wiring','MS 2112-3 cables','15 Oct 2028',"img/certs/jkr-wire.jpg"]];
+var UP='https://dnfcable.com/wp-content/uploads/2026/07/',PDF={iso:'DNF-ISO-CERT-2026',ms2112:'MS2112-3-Sirim-cert-2026','jkr-pvc':'DNF-JKR-PVC-ARMOURED-NON-ARMOURED-exp-151027','jkr-xlpe':'DNF-JKR-XLPE-ARMOURED-NON-ARMOURED-exp-151027','jkr-wire':'CERT-EMAL-MS2112-3-2009-EXP151028'};
+function box(t,body,acts,wide){$('dlg-t').textContent=t;$('dlg-b').innerHTML='';$('dlg-b').append(body);$('dlg-a').innerHTML='';acts.forEach(function(a){$('dlg-a').append(a)});$('dlg').classList.toggle('wide',!!wide);$('dlg').showModal();$('dlg').scrollTop=0}
+function cert(id){var c=CT.filter(function(x){return x[0]===id})[0],i=new Image(),a=document.createElement('a');i.src=c[4];i.alt=c[1]+' certificate issued to DNF Cable Sdn Bhd';a.className='link';a.textContent='Original PDF';a.href=UP+(PDF[id]||id.toUpperCase())+'.pdf';a.target='_blank';a.rel='noopener';box(c[1]+', valid to '+c[3],i,[a])}
+function sheet(){var p=P[pid()],t=document.createElement('table'),hd=['Size (mm²)','Diameter (mm)','Weight (kg/km)','Insulation (mm)','Sheath (mm)'].concat(p.arm?['Armour wire (mm)']:[],['Resistance at 20 °C (Ω/km)']),bd=rows().map(function(r){return[r[0],r[1]||'Not listed',r[2],r[3],r[4]||'None'].concat(p.arm?[r[5]]:[],[R20[r[0]]])}),name=p.code+', '+S.core+' core'+(S.core>1?'s':'');
+ t.innerHTML='<thead><tr>'+hd.map(function(h){return'<th scope="col">'+h+'</th>'}).join('')+'</tr></thead><tbody>'+bd.map(function(r){return'<tr'+(r[0]===S.size?' class="on"':'')+'><th scope="row"><button class="link" type="button">'+r[0]+'</button></th>'+r.slice(1).map(function(x){return'<td>'+(typeof x==='number'&&x>999?fmt(x):x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>';
+ t.addEventListener('click',function(e){var b=e.target.closest('button');if(b){S.size=+b.textContent;S.job=-1;$('dlg').close();render()}});
+ var d=document.createElement('a'),csv=[['DNF Cable Sdn Bhd'],[pname()+' ('+name+')'],['Standard '+p.std+', '+p.v],[],hd].concat(bd).map(function(r){return r.map(function(x){x=''+x;return/[",]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(',')}).join('\r\n');
+ d.className='link';d.textContent='Download for Excel';d.download=('DNF '+name+' sizes').replace(/[^\w ]+/g,' ').replace(/\s+/g,' ')+'.csv';d.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+ var w=document.createElement('div');w.className='tbl';w.append(t);box(pname()+', '+S.core+' core'+(S.core>1?'s':''),w,[d],1);var on=t.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})}
+$('sheet').addEventListener('click',sheet);
+CT.forEach(function(c){var b=document.createElement('button');b.type='button';b.innerHTML='<img alt="" loading="lazy"><span><b></b><span></span><span></span></span>';b.querySelector('img').src=c[4];b.querySelector('b').textContent=c[1];var s=b.querySelectorAll('span span');s[0].textContent=c[2];s[1].textContent='Valid to '+c[3];b.addEventListener('click',function(){cert(c[0])});$('certs').append(b)});
+$('r-facts').addEventListener('click',function(e){var b=e.target.closest('[data-cert]');if(b)cert(b.dataset.cert)});
+$('dlg-x').addEventListener('click',function(){$('dlg').close()});$('dlg').addEventListener('click',function(e){if(e.target===this)this.close()});
+
+/* ---------- enquiry list ---------- */
+var Q=[];
+function msg(){return Q.map(function(q,i){return(i+1)+'. '+q.n+' ('+q.l+'), '+q.m+' m'}).join('\n')}
+function list(){var u=$('list');u.innerHTML='';$('list-foot').hidden=!Q.length;
+ if(!Q.length){var l=document.createElement('li');l.innerHTML='<span>No cables yet. <a class="link" href="#build">Build one</a> and add it here, or describe what you need below.</span>';u.append(l)}
+ Q.forEach(function(q,i){var l=document.createElement('li');l.innerHTML='<span><b></b><br><span class="small"></span></span><span class="num"></span>';l.querySelector('b').textContent=q.n;l.querySelector('.small').textContent=q.l;l.querySelector('.num').textContent=fmt(q.m)+' m, '+fmt(q.kg)+' kg';
+  var b=document.createElement('button');b.type='button';b.className='link';b.textContent='Remove';b.setAttribute('aria-label','Remove '+q.l);b.addEventListener('click',function(){Q.splice(i,1);list()});l.append(b);u.append(l)});
+ $('wa-list').href='https://wa.me/60172833712?text='+encodeURIComponent('Hello DNF, please quote for:\n'+msg());$('list-total').textContent='Total weight about '+fmt(Q.reduce(function(a,q){return a+q.kg},0))+' kg';$('top-cta').textContent=Q.length?'Enquiry list ('+Q.length+')':'Request a quote'}
+var tm;$('add').addEventListener('click',function(){var n=pname(),l=label(),e=Q.filter(function(q){return q.n===n&&q.l===l})[0];if(!e){e={n:n,l:l,m:0,w:row()[2]};Q.push(e)}e.m+=S.len;e.kg=Math.round(e.w*e.m/1000);list();var b=this;b.textContent='Added to enquiry list';clearTimeout(tm);tm=setTimeout(function(){b.textContent='Add to enquiry list'},1800)});
+$('copy').addEventListener('click',function(){var t=msg(),b=this;function ok(m){b.textContent=m;setTimeout(function(){b.textContent='Copy list'},1800)}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){ok('Copied')},function(){fb()});else fb();
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();var y=false;try{y=document.execCommand('copy')}catch(x){}a.remove();ok(y?'Copied':'Copy failed')}});
+$('qform').addEventListener('submit',function(e){e.preventDefault();$('status').textContent='This is a design preview, so nothing was sent.'});list();
+
+/* ---------- products menu ---------- */
+function go(s){for(var k in s)S[k]=s[k];S.job=-1;S.layer='';render();shut();$('build').scrollIntoView()}
+var FAM=[['Power cable',[['XLPE armoured, 2 to 4 cores',{ins:'xlpe',arm:1,core:4,size:70}],['XLPE without armour, 2 to 4 cores',{ins:'xlpe',arm:0,core:4,size:70}],['XLPE single core',{ins:'xlpe',arm:0,core:1,size:185}],['XLPE single core, aluminium armour',{ins:'xlpe',arm:1,core:1,size:185}],['PVC armoured, 2 to 4 cores',{ins:'pvc',arm:1,core:4,size:35}]]],
+ ['Wiring and control',[['PVC house wiring',{ins:'pvc',arm:0,core:1,sheath:0,size:2.5}],['PVC single core, sheathed',{ins:'pvc',arm:0,core:1,sheath:1,size:10}],['PVC control cable, 5 to 48 cores',{ins:'pvc',arm:0,core:12,size:1.5}],['PVC armoured control cable',{ins:'pvc',arm:1,core:12,size:2.5}]]],
+ ['Fire resistant',[['Power cable, 1 to 4 cores',{ins:'fr',arm:0,core:4,sheath:1,size:16}],['Control cable, 5 to 48 cores',{ins:'fr',arm:0,core:12,sheath:1,size:1.5}],['Wiring, 1 core',{ins:'fr',arm:0,core:1,sheath:0,size:2.5}]]]];
+FAM.forEach(function(f){var d=document.createElement('div'),h=document.createElement('h3'),u=document.createElement('ul');h.textContent=f[0];f[1].forEach(function(x){var l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=x[0];b.addEventListener('click',function(){go(x[1])});l.append(b);u.append(l)});d.append(h,u);$('mega').append(d);
+ var l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=f[0];b.addEventListener('click',function(){go(f[1][0][1])});l.append(b);$('foot-prod').append(l)});
+(function(){var d=document.createElement('div');d.innerHTML='<h3>Made to order</h3><p>We also make cable to your own colour, core count or length.</p><a class="link" href="#quote">Send a specification</a>';$('mega').append(d)})();
+function mega(o){$('mega').hidden=!o;$('prod-btn').setAttribute('aria-expanded',o)}
+function shut(){mega(false);$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+document.querySelector('.top').addEventListener('click',function(e){if(e.target.closest('a'))shut()});
+$('prod-btn').addEventListener('click',function(){mega($('mega').hidden)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mega').hidden){mega(false);$('prod-btn').focus()}});
+document.addEventListener('click',function(e){if(!$('mega').hidden&&!$('nav').contains(e.target))mega(false)});
+
+/* ---------- search ---------- */
+var ORD=['xarm','xm','x1','xa1','pvcarm','wire','pvc1','pvcaux','fr','frw'],cur=-1,HIT=[];
+function seek(t){
+ var s=' '+t.toLowerCase().replace(/²/g,'2').replace(/mm2|sq\.?\s?mm|sqmm/g,'mm')+' ',c=0,z=0,std='',m,o=[];
+ if(m=s.match(/\bms\s?-?(\d{4})/)){std=m[1];s=s.replace(m[0],' ')}
+ if(m=s.match(/(\d+)\s*c?\s*[x×]\s*(\d+(?:\.\d+)?)/)){c=+m[1];z=+m[2];s=s.replace(m[0],' ')}
+ if(m=s.match(/(\d+)\s*-?\s*(?:cores?|c)\b/)){c=+m[1];s=s.replace(m[0],' ')}else if(/\bsingle\b/.test(s))c=1;
+ if(m=s.match(/(\d+(?:\.\d+)?)\s*mm\b/)){z=+m[1];s=s.replace(m[0],' ')}else if(!z&&!std&&(m=s.match(/\b(\d+(?:\.\d+)?)\b/))){z=+m[1]}
+ var fr=/fire|mica|\bfr\b|lszh|6387|60331/.test(s),x=/xlpe/.test(s),v=/pvc/.test(s)&&!x,un=/unarmou?red|non.?armou?red|without armou?r|no armou?r/.test(s),ar=!un&&/armou?r|\bswa\b|\bawa\b/.test(s),wi=/wire|wiring|house/.test(s)&&!ar,co=/control|auxiliary|multicore/.test(s);
+ if(c||z||std||fr||x||v||ar||un||wi||co)ORD.forEach(function(p){var q=P[p],isfr=!!q.fr,isx=p[0]==='x';
+  if(fr&&!isfr||!fr&&isfr&&(x||v||ar||wi||std)||x&&!isx&&!fr||v&&(isx||isfr)||ar&&!q.arm||un&&q.arm||wi&&p!=='wire'&&p!=='frw'||std&&q.std.indexOf(std)<0||/\bawa\b/.test(s)&&p!=='xa1'||/\bswa\b/.test(s)&&p==='xa1')return;
+  Object.keys(DATA[p]).map(Number).sort(function(a,b){return(a>4)-(b>4)||(a>4?a-b:b-a)}).forEach(function(k){if(c&&k!==c||co&&k<5)return;var R=DATA[p][k],r=z?R.filter(function(y){return y[0]===z})[0]:R[Math.min(R.length-1,p==='wire'||p==='frw'?1:8)];if(!r)return;
+   o.push({n:q.n,d:q.code+', '+k+' core'+(k>1?'s':'')+(z?' × '+z+' mm², '+(r[1]?r[1]+' mm across, ':'')+fmt(r[2])+' kg/km':', '+R[0][0]+' to '+R[R.length-1][0]+' mm²'),f:function(){go({ins:isfr?'fr':isx?'xlpe':'pvc',arm:q.arm?1:0,core:k,size:r[0],sheath:p==='wire'||p==='frw'?0:1})}})})});
+ o=o.slice(0,6);var w=t.trim().toLowerCase();
+ if(w.length>1){PR.forEach(function(p){if(o.length<9&&(p[0]+' '+p[1]+' '+p[3]).toLowerCase().indexOf(w)>=0)o.push({n:p[0],d:'Project, '+(p[3]||p[1])+(p[2]?', '+p[2]:''),f:function(){sec='';sel=p[3];projects();$('projects').scrollIntoView()}})});
+  CT.forEach(function(k){if(o.length<9&&(k[1]+' '+k[2]).toLowerCase().indexOf(w)>=0)o.push({n:k[1],d:'Certificate, valid to '+k[3],f:function(){cert(k[0])}})})}
+ return o}
+function hits(){var t=$('q').value,u=$('hits');HIT=t.trim()?seek(t):[];cur=-1;u.innerHTML='';$('q').removeAttribute('aria-activedescendant');
+ HIT.forEach(function(h,i){var l=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');l.id='hit'+i;l.setAttribute('role','option');l.setAttribute('aria-selected','false');b.textContent=h.n;s.textContent=h.d;l.append(b,s);l.addEventListener('mousedown',function(e){e.preventDefault()});l.addEventListener('click',function(){take(i)});u.append(l)});
+ if(t.trim()&&!HIT.length){var l=document.createElement('li');l.className='none';l.textContent='No match. Try a core count and size, such as 4 core 70.';u.append(l)}
+ u.hidden=!t.trim();$('q').setAttribute('aria-expanded',!u.hidden)}
+function mark(i){var a=$('hits').children;if(cur>=0)a[cur].setAttribute('aria-selected','false');cur=i;a[i].setAttribute('aria-selected','true');a[i].scrollIntoView({block:'nearest'});$('q').setAttribute('aria-activedescendant','hit'+i)}
+function hush(){$('hits').hidden=true;$('q').setAttribute('aria-expanded','false')}
+function take(i){hush();$('q').blur();HIT[i].f()}
+$('q').addEventListener('input',hits);$('q').addEventListener('focus',function(){if(this.value.trim())hits()});$('q').addEventListener('blur',hush);
+$('q').addEventListener('keydown',function(e){if(e.key==='Escape')hush();if(!HIT.length||$('hits').hidden)return;if(e.key==='ArrowDown'){e.preventDefault();mark((cur+1)%HIT.length)}if(e.key==='ArrowUp'){e.preventDefault();mark(cur<1?HIT.length-1:cur-1)}});
+$('find').addEventListener('submit',function(){if($('hits').hidden||cur<0)hits();if(HIT.length)take(Math.max(cur,0))});
+document.querySelectorAll('.tries button').forEach(function(b){b.addEventListener('click',function(){$('q').value=b.textContent;$('q').focus();hits()})});
+
+$('menu').addEventListener('click',function(){var o=$('nav').classList.toggle('open');this.setAttribute('aria-expanded',o)});
+$('nav').addEventListener('click',function(e){if(e.target.closest('a')){this.classList.remove('open');$('menu').setAttribute('aria-expanded','false')}});
+inputs();views();render();
+})();
+</script>
+</body>
+</html>
